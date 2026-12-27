@@ -31,8 +31,10 @@ jobs:
           SDKMANAGER=$(command -v sdkmanager || find "$SDK_DIR/cmdline-tools" -name sdkmanager 2>/dev/null | head -n 1 || true)
           if [ -n "$SDKMANAGER" ]; then
             yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-            "$SDKMANAGER" --install "platform-tools" "platforms;android-36" "platforms;android-37" > /dev/null 2>&1 || true
+            "$SDKMANAGER" --install "platform-tools" "platforms;android-36" "platforms;android-37" || echo "Warning: some SDK packages could not be pre-installed"
           fi
+          echo "Installed platforms:"
+          ls -1 "$SDK_DIR/platforms" || true
 
       - name: Ensure environment file and debug keystore
         run: |
@@ -72,32 +74,23 @@ jobs:
             --no-configuration-cache \
             -Dorg.gradle.jvmargs="-Xmx3584m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
             -Dorg.gradle.workers.max=2 \
-            --stacktrace 2>&1 | tee gradle-build.log
+            --console=plain 2>&1 | tee gradle-build.log
 
-      - name: Summarize error on failure
+      - name: Show exact error
         if: failure()
         run: |
-          {
-            echo "## Build Debug APK error summary"
-            echo '```text'
-            if [ -f gradle-build.log ]; then
-              grep -E "FAILURE:|What went wrong:|> |Caused by:|Exception:|Error:|e: " gradle-build.log | tail -n 60 || true
-              echo "--- LAST 35 LINES ---"
-              tail -n 35 gradle-build.log || true
-            else
-              echo "gradle-build.log was not created."
+          echo "================ ERROR SUMMARY ================"
+          if [ -f gradle-build.log ]; then
+            grep -n -E -A 4 "FAILURE:|What went wrong:|Caused by:|e: |ERROR:" gradle-build.log | head -n 45 || true
+            echo "================ END OF LOG ==================="
+            tail -n 30 gradle-build.log || true
+            ERROR_LINE=$(grep -m 1 -E "> |e: |Caused by:|Exception" gradle-build.log || true)
+            if [ -n "$ERROR_LINE" ]; then
+              echo "::error::${ERROR_LINE}"
             fi
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload build log on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: gradle-build-log
-          path: gradle-build.log
-          retention-days: 7
-          if-no-files-found: ignore
+          else
+            echo "gradle-build.log was not created."
+          fi
 
       - name: Prepare APK asset
         run: |
