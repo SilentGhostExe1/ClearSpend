@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearSpend — Finance Proactive</title>
+  <meta name="description" content="ClearSpend : votre budget clair, serein et proactif sur Android." />
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-soft: #edf3f0;
+      --text: #0d1f19;
+      --muted: #526860;
+      --primary: #077359;
+      --primary-dark: #055844;
+      --primary-soft: #ddf2eb;
+      --accent: #14b8a6;
+      --border: #dde6e2;
+      --shadow: 0 20px 50px rgba(7, 45, 34, 0.08);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(7, 115, 89, 0.11), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.12), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(246, 248, 247, 0.84);
+      border-bottom: 1px solid rgba(221, 230, 226, 0.7);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #0b8a6b, #055a45);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 18px rgba(7, 115, 89, 0.28);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .hero {
+      padding: 58px 0 42px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid rgba(7, 115, 89, 0.18);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 52ch;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 15px 24px;
+      border-radius: 16px;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(7, 115, 89, 0.24);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 15px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .download-note {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, #0b261e 0%, #061813 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.28), transparent 70%);
+      top: -80px;
+      right: -70px;
+      pointer-events: none;
+    }
+
+    .progress-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .p-bar {
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+    }
+
+    .p-bar > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: #5eead4;
+      border-radius: 999px;
+      transition: width 0.25s linear;
+    }
+
+    .p-bar.done > span {
+      width: 100%;
+    }
+
+    .p-bar.active > span {
+      width: 100%;
+      animation: fillBar 4.5s linear forwards;
+    }
+
+    @keyframes fillBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .scene-visual {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 22px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .scene-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5eead4;
+      font-weight: 700;
+    }
+
+    .scene-metric {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 8px 0 4px;
+    }
+
+    .scene-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 76px;
+      margin-top: 12px;
+    }
+
+    .scene-bars span {
+      flex: 1;
+      border-radius: 8px 8px 3px 3px;
+      background: rgba(255, 255, 255, 0.24);
+      transition: height 0.6s ease, background 0.3s ease;
+    }
+
+    .scene-bars span.hi {
+      background: linear-gradient(180deg, #5eead4, #0b8a6b);
+    }
+
+    .scene-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .scene-caption {
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 0.92rem;
+    }
+
+    .scene-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .scene-tab {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .scene-tab.active {
+      background: rgba(94, 234, 212, 0.16);
+      border-color: #5eead4;
+      color: #5eead4;
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(7, 45, 34, 0.04);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    footer {
+      margin-top: 32px;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 36px;
+      }
+      .grid-3, .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">C</span>
+        <span>ClearSpend</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="fr" type="button">FR</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="es" type="button">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div>
+        <div class="badge"><span class="badge-dot"></span><span id="tagline"></span></div>
+        <h1 id="heroTitle"></h1>
+        <p class="hero-sub" id="heroSub"></p>
+        <div class="cta-row">
+          <a id="downloadBtn" class="btn-primary" href="#install">
+            <span id="downloadLabel"></span>
+          </a>
+          <a class="btn-secondary" href="#install" id="howToBtn"></a>
+        </div>
+        <p class="download-note" id="downloadNote"></p>
+      </div>
+
+      <div class="hero-card" aria-live="polite">
+        <div class="progress-bars">
+          <div class="p-bar active"><span></span></div>
+          <div class="p-bar"><span></span></div>
+          <div class="p-bar"><span></span></div>
+          <div class="p-bar"><span></span></div>
+        </div>
+        <div class="scene-visual">
+          <div>
+            <div class="scene-tag" id="sceneTag"></div>
+            <div class="scene-metric" id="sceneMetric"></div>
+          </div>
+          <div class="scene-bars" id="sceneBars"></div>
+        </div>
+        <div class="scene-title" id="sceneTitle"></div>
+        <div class="scene-caption" id="sceneCaption"></div>
+        <div class="scene-tabs">
+          <button class="scene-tab active" data-scene="0" type="button">01</button>
+          <button class="scene-tab" data-scene="1" type="button">02</button>
+          <button class="scene-tab" data-scene="2" type="button">03</button>
+          <button class="scene-tab" data-scene="3" type="button">04</button>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2 class="section-title" id="featuresHeading"></h2>
+      <p class="section-sub" id="featuresSub"></p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">◎</div>
+          <h3 id="feat1Title"></h3>
+          <p id="feat1Body"></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✦</div>
+          <h3 id="feat2Title"></h3>
+          <p id="feat2Body"></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">◈</div>
+          <h3 id="feat3Title"></h3>
+          <p id="feat3Body"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2 class="section-title" id="installHeading"></h2>
+      <p class="section-sub" id="installSub"></p>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3 id="step1Title"></h3>
+          <p id="step1Body"></p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3 id="step2Title"></h3>
+          <p id="step2Body"></p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3 id="step3Title"></h3>
+          <p id="step3Body"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" id="copyright"></div>
+  </footer>
+
+  <script>
+    // Si vous hébergez cette page sur Vercel, indiquez votre dépôt GitHub ici : ex. "mon-pseudo/clearspend"
+    // Sur GitHub Pages (*.github.io/nom-du-depot/), l'URL est détectée automatiquement.
+    const GITHUB_REPO = "";
+
+    const COPY = {
+      fr: {
+        tagline: "FINANCE PROACTIVE",
+        heroTitle: "Votre budget, enfin lisible et serein.",
+        heroSub: "Suivez votre reste à vivre en temps réel, scannez vos reçus et recevez des recommandations claires dans plus de 150 devises.",
+        downloadLabel: "Télécharger l'APK (Android)",
+        howToBtn: "Comment installer",
+        downloadNoteConfigured: "Téléchargement gratuit et direct via GitHub Releases.",
+        downloadNoteFallback: "Ajoutez l'APK dans GitHub Releases pour activer le lien de téléchargement direct.",
+        featuresHeading: "Conçu pour votre tranquillité d'esprit",
+        featuresSub: "Tout l'essentiel pour piloter vos finances au quotidien, sans complexité.",
+        feat1Title: "Reste à vivre en direct",
+        feat1Body: "Visualisez immédiatement votre marge disponible du mois et votre rythme par jour.",
+        feat2Title: "Analyses & reçus IA",
+        feat2Body: "Photographiez un ticket ou posez une question pour obtenir des pistes d'économies concrètes.",
+        feat3Title: "3 langues & 150+ devises",
+        feat3Body: "Disponible en français, anglais et espagnol avec synchronisation privée sur votre compte.",
+        installHeading: "Installer ClearSpend sur Android",
+        installSub: "Installation gratuite et directe en moins d'une minute.",
+        step1Title: "Téléchargez le fichier APK",
+        step1Body: "Appuyez sur le bouton de téléchargement pour récupérer la dernière version officielle.",
+        step2Title: "Autorisez l'installation",
+        step2Body: "Ouvrez le fichier téléchargé et autorisez votre navigateur à installer l'application.",
+        step3Title: "Connectez-vous en un clic",
+        step3Body: "Ouvrez ClearSpend, choisissez votre langue et votre devise, puis commencez sereinement.",
+        copyright: "ClearSpend ©2026 Tous droits réservés",
+        scenes: [
+          { tag: "APERÇU", metric: "1 420 €", title: "Maîtrisez votre budget", caption: "Votre reste à vivre en temps réel", bars: [38, 52, 64, 78, 88] },
+          { tag: "CAPTURE", metric: "64,50 €", title: "Scannez vos reçus", caption: "Classement instantané et intelligent", bars: [28, 72, 46, 90, 56] },
+          { tag: "INTELLIGENCE", metric: "-18 %", title: "Anticipez avec l'IA", caption: "Conseils proactifs et abonnements", bars: [42, 60, 92, 68, 48] },
+          { tag: "OBJECTIFS", metric: "+350 €", title: "Atteignez vos objectifs", caption: "ClearSpend — Finance proactive", bars: [26, 44, 62, 78, 96] }
+        ]
+      },
+      en: {
+        tagline: "PROACTIVE FINANCE",
+        heroTitle: "Your budget, clear and calm.",
+        heroSub: "Track your safe-to-spend balance in real time, scan receipts, and receive practical guidance across 150+ currencies.",
+        downloadLabel: "Download APK (Android)",
+        howToBtn: "How to install",
+        downloadNoteConfigured: "Free direct download powered by GitHub Releases.",
+        downloadNoteFallback: "Upload your APK to GitHub Releases to activate the direct download link.",
+        featuresHeading: "Built for financial clarity",
+        featuresSub: "Everything you need to guide your everyday money decisions effortlessly.",
+        feat1Title: "Real-time safe to spend",
+        feat1Body: "See your remaining monthly buffer and daily spending pace at a single glance.",
+        feat2Title: "AI insights & receipt scan",
+        feat2Body: "Snap a receipt photo or ask a question to uncover clear saving opportunities.",
+        feat3Title: "3 languages & 150+ currencies",
+        feat3Body: "Available in English, French, and Spanish with private sync tied to your account.",
+        installHeading: "Install ClearSpend on Android",
+        installSub: "Free direct installation in under a minute.",
+        step1Title: "Download the APK file",
+        step1Body: "Tap the download button to grab the latest release on your Android phone.",
+        step2Title: "Allow installation",
+        step2Body: "Open the downloaded file and allow your browser to install the app.",
+        step3Title: "Sign in with one tap",
+        step3Body: "Launch ClearSpend, choose your language and currency, and start with confidence.",
+        copyright: "ClearSpend ©2026 All rights reserved",
+        scenes: [
+          { tag: "OVERVIEW", metric: "$1,420", title: "Master your budget", caption: "Your safe-to-spend in real time", bars: [38, 52, 64, 78, 88] },
+          { tag: "CAPTURE", metric: "$64.50", title: "Scan every receipt", caption: "Instant smart expense sorting", bars: [28, 72, 46, 90, 56] },
+          { tag: "INSIGHTS", metric: "-18%", title: "Stay ahead with AI", caption: "Proactive guidance & subscriptions", bars: [42, 60, 92, 68, 48] },
+          { tag: "GOALS", metric: "+$350", title: "Reach your goals", caption: "ClearSpend — Proactive finance", bars: [26, 44, 62, 78, 96] }
+        ]
+      },
+      es: {
+        tagline: "FINANZAS PROACTIVAS",
+        heroTitle: "Tu presupuesto, claro y tranquilo.",
+        heroSub: "Controla tu saldo disponible en tiempo real, escanea recibos y recibe recomendaciones claras en más de 150 monedas.",
+        downloadLabel: "Descargar APK (Android)",
+        howToBtn: "Cómo instalar",
+        downloadNoteConfigured: "Descarga directa y gratuita desde GitHub Releases.",
+        downloadNoteFallback: "Sube tu APK a GitHub Releases para activar el enlace de descarga directa.",
+        featuresHeading: "Pensado para tu tranquilidad",
+        featuresSub: "Todo lo esencial para gestionar tus finanzas diarias sin complicaciones.",
+        feat1Title: "Disponible en tiempo real",
+        feat1Body: "Consulta al instante tu margen del mes y tu ritmo de gasto diario.",
+        feat2Title: "Análisis y recibos con IA",
+        feat2Body: "Haz una foto a tu ticket o pregunta al coach para descubrir oportunidades de ahorro.",
+        feat3Title: "3 idiomas y 150+ monedas",
+        feat3Body: "Disponible en español, francés e inglés con sincronización privada en tu cuenta.",
+        installHeading: "Instalar ClearSpend en Android",
+        installSub: "Instalación directa y gratuita en menos de un minuto.",
+        step1Title: "Descarga el archivo APK",
+        step1Body: "Pulsa el botón de descarga para obtener la última versión oficial.",
+        step2Title: "Permite la instalación",
+        step2Body: "Abre el archivo descargado y autoriza a tu navegador a instalar la aplicación.",
+        step3Title: "Inicia sesión en un toque",
+        step3Body: "Abre ClearSpend, elige tu idioma y moneda, y empieza con total tranquilidad.",
+        copyright: "ClearSpend ©2026 Todos los derechos reservados",
+        scenes: [
+          { tag: "RESUMEN", metric: "1.420 €", title: "Domina tu presupuesto", caption: "Tu saldo disponible en tiempo real", bars: [38, 52, 64, 78, 88] },
+          { tag: "CAPTURA", metric: "64,50 €", title: "Escanea tus recibos", caption: "Clasificación instantánea e inteligente", bars: [28, 72, 46, 90, 56] },
+          { tag: "ANÁLISIS", metric: "-18 %", title: "Anticípate con IA", caption: "Consejos proactivos y suscripciones", bars: [42, 60, 92, 68, 48] },
+          { tag: "METAS", metric: "+350 €", title: "Alcanza tus metas", caption: "ClearSpend — Finanzas proactivas", bars: [26, 44, 62, 78, 96] }
+        ]
+      }
+    };
+
+    function resolveReleaseUrl() {
+      if (GITHUB_REPO.trim()) {
+        return `https://github.com/${GITHUB_REPO.trim()}/releases/latest`;
+      }
+      const host = window.location.hostname;
+      if (host.endsWith(".github.io")) {
+        const owner = host.replace(".github.io", "");
+        const firstPath = window.location.pathname.split("/").filter(Boolean)[0];
+        if (owner && firstPath) {
+          return `https://github.com/${owner}/${firstPath}/releases/latest`;
+        }
+      }
+      return "";
+    }
+
+    let currentLang = "fr";
+    const browserLang = (navigator.language || "fr").slice(0, 2).toLowerCase();
+    if (COPY[browserLang]) currentLang = browserLang;
+
+    let currentScene = 0;
+    let timerId = null;
+
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    function renderScene() {
+      const scene = COPY[currentLang].scenes[currentScene];
+      setText("sceneTag", scene.tag);
+      setText("sceneMetric", scene.metric);
+      setText("sceneTitle", scene.title);
+      setText("sceneCaption", scene.caption);
+
+      const barsEl = document.getElementById("sceneBars");
+      barsEl.replaceChildren();
+      scene.bars.forEach((heightPct, idx) => {
+        const bar = document.createElement("span");
+        bar.style.height = heightPct + "%";
+        if (idx === scene.bars.length - 1 || (currentScene === 2 && idx === 2)) {
+          bar.className = "hi";
+        }
+        barsEl.appendChild(bar);
+      });
+
+      document.querySelectorAll(".p-bar").forEach((bar, idx) => {
+        bar.classList.remove("active", "done");
+        void bar.offsetWidth;
+        if (idx < currentScene) bar.classList.add("done");
+        if (idx === currentScene) bar.classList.add("active");
+      });
+
+      document.querySelectorAll(".scene-tab").forEach((tab, idx) => {
+        tab.classList.toggle("active", idx === currentScene);
+      });
+    }
+
+    function renderCopy() {
+      const c = COPY[currentLang];
+      document.documentElement.lang = currentLang;
+      [
+        "tagline", "heroTitle", "heroSub", "downloadLabel", "howToBtn",
+        "featuresHeading", "featuresSub", "feat1Title", "feat1Body",
+        "feat2Title", "feat2Body", "feat3Title", "feat3Body",
+        "installHeading", "installSub", "step1Title", "step1Body",
+        "step2Title", "step2Body", "step3Title", "step3Body", "copyright"
+      ].forEach((key) => setText(key, c[key]));
+
+      const releaseUrl = resolveReleaseUrl();
+      const downloadBtn = document.getElementById("downloadBtn");
+      if (releaseUrl) {
+        downloadBtn.href = releaseUrl;
+        downloadBtn.target = "_blank";
+        downloadBtn.rel = "noopener noreferrer";
+        setText("downloadNote", c.downloadNoteConfigured);
+      } else {
+        downloadBtn.href = "#install";
+        downloadBtn.removeAttribute("target");
+        setText("downloadNote", c.downloadNoteFallback);
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+
+      renderScene();
+    }
+
+    function restartTimer() {
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(() => {
+        currentScene = (currentScene + 1) % 4;
+        renderScene();
+      }, 4500);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        renderCopy();
+      });
+    });
+
+    document.querySelectorAll(".scene-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        currentScene = Number(tab.dataset.scene);
+        renderScene();
+        restartTimer();
+      });
+    });
+
+    renderCopy();
+    restartTimer();
+  </script>
+</body>
+</html>
