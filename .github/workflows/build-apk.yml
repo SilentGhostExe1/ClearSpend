@@ -36,9 +36,14 @@ jobs:
           echo "Installed platforms:"
           ls -1 "$SDK_DIR/platforms" || true
 
-      - name: Ensure environment file and debug keystore
+      - name: Ensure environment file, Firebase config, and debug keystore
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
           [ -f .env ] || touch .env
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          fi
           rm -f debug.keystore
           if [ -s debug.keystore.base64 ]; then
             if tr -d '\n\r ' < debug.keystore.base64 | base64 -d > debug.keystore 2>/dev/null; then
