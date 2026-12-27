@@ -45,9 +45,12 @@ jobs:
             printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
           fi
           rm -f debug.keystore
+          KEYSTORE_SOURCE="generated-new"
           if [ -s debug.keystore.base64 ]; then
             if tr -d '\n\r ' < debug.keystore.base64 | base64 -d > debug.keystore 2>/dev/null; then
-              if ! keytool -list -keystore debug.keystore -storepass android >/dev/null 2>&1; then
+              if keytool -list -keystore debug.keystore -storepass android >/dev/null 2>&1; then
+                KEYSTORE_SOURCE="repo-debug.keystore.base64"
+              else
                 rm -f debug.keystore
               fi
             else
@@ -65,6 +68,13 @@ jobs:
               -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
           fi
+          SIGN_SHA1=$(keytool -list -v -keystore debug.keystore -storepass android | awk '/SHA1:/{print $2; exit}')
+          SIGN_SHA256=$(keytool -list -v -keystore debug.keystore -storepass android | awk '/SHA256:/{print $2; exit}')
+          echo "KEYSTORE_SOURCE=$KEYSTORE_SOURCE" >> "$GITHUB_ENV"
+          echo "SIGN_SHA1=$SIGN_SHA1" >> "$GITHUB_ENV"
+          echo "SIGN_SHA256=$SIGN_SHA256" >> "$GITHUB_ENV"
+          echo "Keystore source: $KEYSTORE_SOURCE"
+          echo "Signing SHA-1: $SIGN_SHA1"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -113,7 +123,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v1.0.${{ github.run_number }}"
+          NOTES=$(printf "Application Android ClearSpend prête à installer.\n\n**Empreinte SHA-1 (Firebase) :** \`%s\`\n**Empreinte SHA-256 (Firebase) :** \`%s\`\n**Clé :** \`%s\`" "$SIGN_SHA1" "$SIGN_SHA256" "$KEYSTORE_SOURCE")
           gh release create "$TAG" ClearSpend-android.apk \
             --title "ClearSpend $TAG" \
-            --notes "Application Android ClearSpend prête à installer. Téléchargez ClearSpend-android.apk puis autorisez l'installation depuis votre navigateur." \
+            --notes "$NOTES" \
             --latest
