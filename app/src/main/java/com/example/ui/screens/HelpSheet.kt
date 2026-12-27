@@ -292,7 +292,7 @@ private fun budgetTipsItems(language: String): List<HelpItem> = when (language) 
         HelpItem(
             Icons.Rounded.AutoAwesome,
             "Comment fonctionnent les analyses IA",
-            "Les insights proactifs, la lecture de reçus et le Coach Budget sont propulsés en direct par Gemini via Firebase AI Logic (protégé par App Check, sans clé API exposée)."
+            "Les analyses proactives, la lecture de reçus et le Coach Budget fonctionnent en continu pour vous offrir des recommandations personnalisées en toute sécurité."
         )
     )
     "es" -> listOf(
@@ -314,7 +314,7 @@ private fun budgetTipsItems(language: String): List<HelpItem> = when (language) 
         HelpItem(
             Icons.Rounded.AutoAwesome,
             "Cómo funcionan los análisis de IA",
-            "Los análisis proactivos, la lectura de recibos y el Coach funcionan en directo con Gemini mediante Firebase AI Logic (protegido con App Check y sin clave API expuesta)."
+            "Los análisis proactivos, la lectura de recibos y el Coach funcionan de forma continua para ofrecerte recomendaciones personalizadas con total seguridad."
         )
     )
     else -> listOf(
@@ -336,7 +336,7 @@ private fun budgetTipsItems(language: String): List<HelpItem> = when (language) 
         HelpItem(
             Icons.Rounded.AutoAwesome,
             "How AI insights work",
-            "Proactive insights, receipt scanning, and the Budget Coach are powered live by Gemini via Firebase AI Logic (protected by App Check with no exposed API key)."
+            "Proactive insights, receipt scanning, and the Budget Coach work seamlessly in real time to deliver personalized guidance with built-in protection."
         )
     )
 }
@@ -346,12 +346,12 @@ private fun faqPrivacyItems(language: String): List<HelpItem> = when (language) 
         HelpItem(
             Icons.Rounded.Lock,
             "Où sont enregistrées mes données ?",
-            "Vos opérations, budgets et objectifs sont isolés sous votre identifiant Google dans Firebase Cloud Firestore. ClearSpend ne stocke jamais votre mot de passe Gmail."
+            "Vos opérations, budgets et objectifs sont synchronisés en privé sur votre compte Google. Aucun mot de passe n'est jamais demandé ni enregistré."
         ),
         HelpItem(
             Icons.Rounded.ReceiptLong,
-            "Pourquoi aucune permission photo n'est demandée ?",
-            "Le sélecteur de reçu utilise le sélecteur système Android (Photo Picker) : l'application accède uniquement à l'image que vous choisissez."
+            "Confidentialité de vos photos",
+            "Lorsque vous importez un reçu, ClearSpend accède uniquement à l'image que vous sélectionnez."
         ),
         HelpItem(
             Icons.Rounded.CurrencyExchange,
@@ -361,19 +361,19 @@ private fun faqPrivacyItems(language: String): List<HelpItem> = when (language) 
         HelpItem(
             Icons.Rounded.HelpOutline,
             "Comment repartir de zéro ?",
-            "Dans les Réglages, utilisez « Effacer toutes les opérations » pour vider l'historique ou « Réinitialiser les données d'exemple » pour restaurer le jeu de test."
+            "Dans les Réglages, utilisez « Effacer toutes les opérations » pour vider l'historique ou « Réinitialiser les données de départ » pour retrouver une base propre."
         )
     )
     "es" -> listOf(
         HelpItem(
             Icons.Rounded.Lock,
             "¿Dónde se guardan mis datos?",
-            "Tus movimientos, presupuestos y metas están aislados bajo tu cuenta de Google en Firebase Cloud Firestore. ClearSpend nunca guarda tu contraseña de Gmail."
+            "Tus movimientos, presupuestos y metas se sincronizan en privado con tu cuenta de Google. Nunca pedimos ni guardamos contraseñas."
         ),
         HelpItem(
             Icons.Rounded.ReceiptLong,
-            "¿Por qué no pide permiso de galería?",
-            "El lector de recibos usa el selector del sistema de Android: la aplicación solo accede a la imagen concreta que seleccionas."
+            "Privacidad de tus fotos",
+            "Al importar un recibo, ClearSpend solo accede a la imagen concreta que tú seleccionas."
         ),
         HelpItem(
             Icons.Rounded.CurrencyExchange,
@@ -383,19 +383,19 @@ private fun faqPrivacyItems(language: String): List<HelpItem> = when (language) 
         HelpItem(
             Icons.Rounded.HelpOutline,
             "¿Cómo empezar desde cero?",
-            "En Ajustes, pulsa « Borrar todos los movimientos » para vaciar el historial o « Restaurar datos de ejemplo » para recuperar la demo."
+            "En Ajustes, pulsa « Borrar todos los movimientos » para vaciar el historial o « Restaurar datos iniciales » para recuperar una base limpia."
         )
     )
     else -> listOf(
         HelpItem(
             Icons.Rounded.Lock,
             "Where is my data stored?",
-            "Your transactions, budgets, and goals are strictly isolated under your Google account in Firebase Cloud Firestore. ClearSpend never stores your Gmail password."
+            "Your transactions, budgets, and goals sync privately with your Google account. No password is ever requested or stored."
         ),
         HelpItem(
             Icons.Rounded.ReceiptLong,
-            "Why are no gallery permissions requested?",
-            "Receipt picking uses Android's zero-permission Photo Picker so the app only sees the exact image you choose."
+            "Privacy for your photos",
+            "When you import a receipt, ClearSpend only accesses the specific image you choose."
         ),
         HelpItem(
             Icons.Rounded.CurrencyExchange,
@@ -405,7 +405,7 @@ private fun faqPrivacyItems(language: String): List<HelpItem> = when (language) 
         HelpItem(
             Icons.Rounded.HelpOutline,
             "How do I start fresh?",
-            "In Settings, tap \"Clear all transactions\" to empty your ledger or \"Restore sample dataset\" to reload the demo entries."
+            "In Settings, tap \"Clear all transactions\" to empty your ledger or \"Restore starter data\" to reset to a clean baseline."
         )
     )
 }

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -44,22 +43,17 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
-import coil.compose.AsyncImage
-import com.example.R
 import com.example.ui.auth.onGoogleSignInClicked
 import com.example.ui.components.CleanCard
+import com.example.ui.components.PromoVideoShowcase
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.theme.LocalSemanticColors
 
@@ -77,10 +71,6 @@ fun AuthScreen(
 
     var isLoading by remember { mutableStateOf(false) }
     var errorMsg by remember { mutableStateOf<String?>(null) }
-
-    val previewPainter = if (LocalInspectionMode.current) {
-        painterResource(R.drawable.img_hero_calm_finance_1798383956650)
-    } else null
 
     val bgGradient = Brush.verticalGradient(
         colors = listOf(
@@ -123,22 +113,11 @@ fun AuthScreen(
                 }
             }
 
-            // Hero visual banner
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(16f / 9f)
-                    .clip(RoundedCornerShape(24.dp))
-            ) {
-                AsyncImage(
-                    model = R.drawable.img_hero_calm_finance_1798383956650,
-                    contentDescription = strings.appName,
-                    placeholder = previewPainter,
-                    error = previewPainter,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
+            // Animated promotional showcase with voice-over narration
+            PromoVideoShowcase(
+                language = language,
+                autoPlayVoice = true
+            )
 
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,

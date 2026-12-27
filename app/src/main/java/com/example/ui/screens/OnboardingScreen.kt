@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -36,19 +35,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
-import com.example.R
 import com.example.ui.components.CleanCard
 import com.example.ui.components.CurrencyPickerSheet
 import com.example.ui.components.CurrencySelectorField
+import com.example.ui.components.PromoVideoShowcase
 import com.example.ui.i18n.LocalAppStrings
 
 @Composable
@@ -65,10 +59,6 @@ fun OnboardingScreen(
     var showCurrencyPicker by remember { mutableStateOf(false) }
     var incomeText by remember { mutableStateOf(initialIncome.toInt().toString()) }
 
-    val previewPainter = if (LocalInspectionMode.current) {
-        painterResource(R.drawable.img_hero_calm_finance_1798383956650)
-    } else null
-
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -84,16 +74,9 @@ fun OnboardingScreen(
                 .padding(horizontal = 24.dp, vertical = 20.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            AsyncImage(
-                model = R.drawable.img_hero_calm_finance_1798383956650,
-                contentDescription = strings.appName,
-                placeholder = previewPainter,
-                error = previewPainter,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(16f / 9f)
-                    .clip(RoundedCornerShape(24.dp))
+            PromoVideoShowcase(
+                language = selectedLang,
+                autoPlayVoice = false
             )
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
