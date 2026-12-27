@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences and financial settings isolated per authenticated Google user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["fr", "en", "es"] },
+        "currency": { "type": "string" },
+        "monthlyIncome": { "type": "number" },
+        "themeMode": { "type": "string", "enum": ["system", "light", "dark"] },
+        "onboardingDone": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "preferredLanguage", "currency", "monthlyIncome", "themeMode", "onboardingDone", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Personal expense or income entry owned by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["expense", "income"] },
+        "categoryId": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "recurring": { "type": "boolean" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "title", "amount", "type", "categoryId", "dateIso", "recurring", "note", "createdAt", "updatedAt"]
+    },
+    "BudgetCategory": {
+      "title": "BudgetCategory",
+      "description": "Monthly spending cap category localized in FR/EN/ES.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nameFr": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "nameEs": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "colorKey": { "type": "string" },
+        "monthlyLimit": { "type": "number" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "nameFr", "nameEn", "nameEs", "iconKey", "colorKey", "monthlyLimit", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "User-authored savings target.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "targetAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "targetDateIso": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "title", "targetAmount", "currentAmount", "targetDateIso", "createdAt", "updatedAt"]
+    },
+    "Insight": {
+      "title": "Insight",
+      "description": "Proactive AI-generated financial insight localized in FR/EN/ES.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "titleFr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleEs": { "type": "string" },
+        "summaryFr": { "type": "string" },
+        "summaryEn": { "type": "string" },
+        "summaryEs": { "type": "string" },
+        "actionLabelFr": { "type": "string" },
+        "actionLabelEn": { "type": "string" },
+        "actionLabelEs": { "type": "string" },
+        "severity": { "type": "string", "enum": ["warning", "opportunity", "positive"] },
+        "estimatedSavings": { "type": "number" },
+        "relatedCategoryId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "titleFr", "titleEn", "titleEs", "summaryFr", "summaryEn", "summaryEs", "actionLabelFr", "actionLabelEn", "actionLabelEs", "severity", "estimatedSavings", "relatedCategoryId", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "AI Budget Coach conversation turn.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string" },
+        "sample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "role", "content", "sample", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user preferences and profile."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User's private expense and income ledger."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/BudgetCategory" },
+      "description": "User's private monthly budget caps."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "User's private savings goals."
+    },
+    "/users/{userId}/insights/{insightId}": {
+      "schema": { "$ref": "#/entities/Insight" },
+      "description": "User's proactive AI budget insights."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "User's AI Budget Coach conversation history."
+    }
+  }
+}
