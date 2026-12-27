@@ -81,6 +81,7 @@ import com.example.ui.theme.ClairBudgetTheme
 import com.example.ui.viewmodel.AppTab
 import com.example.ui.viewmodel.ClairBudgetViewModel
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
 import kotlinx.coroutines.launch
@@ -118,24 +119,39 @@ private fun ClearSpendRoot(
     val localPrefs by prefsRepository.preferencesFlow.collectAsStateWithLifecycle(
         initialValue = com.example.data.local.UserPreferences()
     )
-    var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
-    var checkedAutoSignIn by remember { mutableStateOf(Firebase.auth.currentUser != null) }
-
-    DisposableEffect(Unit) {
-        val listener = FirebaseAuth.AuthStateListener { auth ->
-            currentUser = auth.currentUser
-        }
-        Firebase.auth.addAuthStateListener(listener)
-        onDispose { Firebase.auth.removeAuthStateListener(listener) }
+    val firebaseReady = remember(context) {
+        runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
+    }
+    var currentUser by remember(firebaseReady) {
+        mutableStateOf(
+            if (firebaseReady) runCatching { Firebase.auth.currentUser }.getOrNull() else null
+        )
+    }
+    var checkedAutoSignIn by remember(firebaseReady) {
+        mutableStateOf(!firebaseReady || currentUser != null)
     }
 
-    LaunchedEffect(Unit) {
+    DisposableEffect(firebaseReady) {
+        if (!firebaseReady) return@DisposableEffect onDispose { }
+        val auth = Firebase.auth
+        val listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
+            currentUser = firebaseAuth.currentUser
+        }
+        auth.addAuthStateListener(listener)
+        onDispose { auth.removeAuthStateListener(listener) }
+    }
+
+    LaunchedEffect(firebaseReady) {
+        if (!firebaseReady) {
+            checkedAutoSignIn = true
+            return@LaunchedEffect
+        }
         if (currentUser == null) {
             attemptAutoSignIn(
                 context = context,
                 credentialManager = credentialManager,
                 onAuthSuccess = {
-                    currentUser = Firebase.auth.currentUser
+                    currentUser = runCatching { Firebase.auth.currentUser }.getOrNull()
                     checkedAutoSignIn = true
                 },
                 onUnauthenticated = {
@@ -169,7 +185,9 @@ private fun ClearSpendRoot(
                             scope.launch { prefsRepository.setLanguage(lang) }
                         },
                         onAuthSuccess = {
-                            currentUser = Firebase.auth.currentUser
+                            if (firebaseReady) {
+                                currentUser = runCatching { Firebase.auth.currentUser }.getOrNull()
+                            }
                         }
                     )
                 }

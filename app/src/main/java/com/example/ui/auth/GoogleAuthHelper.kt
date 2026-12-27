@@ -14,6 +14,7 @@ import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.Companion.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.auth
 import kotlinx.coroutines.CancellationException
@@ -60,7 +61,11 @@ fun attemptAutoSignIn(
     onUnauthenticated: () -> Unit,
     scope: CoroutineScope
 ) {
-    if (Firebase.auth.currentUser != null) {
+    if (runCatching { FirebaseApp.getApps(context).isEmpty() }.getOrDefault(true)) {
+        onUnauthenticated()
+        return
+    }
+    if (runCatching { Firebase.auth.currentUser != null }.getOrDefault(false)) {
         onAuthSuccess()
         return
     }
@@ -115,8 +120,14 @@ fun onGoogleSignInClicked(
         onAuthError("Unable to launch Google Sign-In without an Activity context.")
         return
     }
+    if (runCatching { FirebaseApp.getApps(context).isEmpty() }.getOrDefault(true)) {
+        Log.e(TAG, "FirebaseApp is not initialized (missing google-services.json).")
+        onAuthError("Service de connexion temporairement indisponible. Veuillez réessayer plus tard.")
+        return
+    }
     val clientId = resolveWebClientId(context) ?: run {
-        onAuthError("Google Sign-In configuration missing: google-services.json not configured.")
+        Log.e(TAG, "default_web_client_id missing (missing google-services.json).")
+        onAuthError("Service de connexion temporairement indisponible. Veuillez réessayer plus tard.")
         return
     }
     val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
