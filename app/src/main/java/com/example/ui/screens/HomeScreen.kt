@@ -399,7 +399,7 @@ private fun StatMiniCard(
 ) {
     CleanCard(modifier = modifier) {
         Column(
-            modifier = Modifier.padding(14.dp),
+            modifier = Modifier.padding(horizontal = 11.dp, vertical = 13.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Box(
@@ -418,10 +418,11 @@ private fun StatMiniCard(
             )
             Text(
                 text = amount,
-                style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
+                style = MaterialTheme.typography.titleSmall.copy(fontFeatureSettings = "tnum"),
                 color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
+                softWrap = false,
                 overflow = TextOverflow.Ellipsis
             )
         }

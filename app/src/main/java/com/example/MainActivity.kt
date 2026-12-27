@@ -287,30 +287,32 @@ fun ClairBudgetApp(
                     contentWindowInsets = WindowInsets.safeDrawing,
                     snackbarHost = { SnackbarHost(snackbarHostState) },
                     floatingActionButton = {
-                        if (useRail) {
-                            ExtendedFloatingActionButton(
-                                onClick = {
-                                    editingTransaction = null
-                                    showAddSheet = true
-                                },
-                                icon = { Icon(Icons.Rounded.Add, contentDescription = null) },
-                                text = { Text(strings.addAction) },
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary,
-                                modifier = Modifier.testTag("add_transaction_fab")
-                            )
-                        } else {
-                            FloatingActionButton(
-                                onClick = {
-                                    editingTransaction = null
-                                    showAddSheet = true
-                                },
-                                shape = RoundedCornerShape(18.dp),
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary,
-                                modifier = Modifier.testTag("add_transaction_fab")
-                            ) {
-                                Icon(Icons.Rounded.Add, contentDescription = strings.addAction)
+                        if (state.currentTab != AppTab.INSIGHTS) {
+                            if (useRail) {
+                                ExtendedFloatingActionButton(
+                                    onClick = {
+                                        editingTransaction = null
+                                        showAddSheet = true
+                                    },
+                                    icon = { Icon(Icons.Rounded.Add, contentDescription = null) },
+                                    text = { Text(strings.addAction) },
+                                    containerColor = MaterialTheme.colorScheme.primary,
+                                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                                    modifier = Modifier.testTag("add_transaction_fab")
+                                )
+                            } else {
+                                FloatingActionButton(
+                                    onClick = {
+                                        editingTransaction = null
+                                        showAddSheet = true
+                                    },
+                                    shape = RoundedCornerShape(18.dp),
+                                    containerColor = MaterialTheme.colorScheme.primary,
+                                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                                    modifier = Modifier.testTag("add_transaction_fab")
+                                ) {
+                                    Icon(Icons.Rounded.Add, contentDescription = strings.addAction)
+                                }
                             }
                         }
                     },
