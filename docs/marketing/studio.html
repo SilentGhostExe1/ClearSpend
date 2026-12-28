@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearSpend — Studio Marketing HD</title>
+  <style>
+    :root {
+      --bg: #0c1411;
+      --card: #13201b;
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #f3f7f5;
+      --muted: #9eb3a9;
+      --primary: #10b981;
+      --primary-deep: #0e6f52;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #14362a 0%, #0c1411 45%, #090e0c 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+    }
+    header {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0e6f52, #34d399);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+    }
+    .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { font-size: 13px; color: var(--muted); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-group {
+      display: flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--primary-deep);
+      color: #fff;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0e6f52, #10b981);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.26);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .hint {
+      max-width: 1200px;
+      margin: 0 auto 22px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #d6f5e8;
+    }
+    .grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .poster-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .canvas-wrap {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0b110f;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .meta strong { font-size: 14px; }
+    .meta span { font-size: 12px; color: var(--muted); }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .actions .btn-dl { grid-column: span 2; }
+    input[type="file"] { display: none; }
+    footer {
+      max-width: 1200px;
+      margin: 28px auto 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">C</div>
+      <div>
+        <h1>ClearSpend Studio Marketing</h1>
+        <p id="subtitleText">5 visuels publicitaires HD (1080 × 1920) prêts à publier</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="lang-group" role="tablist" aria-label="Language">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+      </div>
+      <button class="btn btn-primary" id="downloadAllBtn">Télécharger tout (5 PNG)</button>
+    </div>
+  </header>
+
+  <div class="hint" id="hintText">
+    Astuce : chaque affiche contient déjà une maquette fidèle de ClearSpend en haute définition sans faute d'orthographe. Tu peux aussi appuyer sur <strong>« Ma capture »</strong> pour placer une vraie capture d'écran de ton téléphone directement dans l'écran, puis sur <strong>« Télécharger PNG HD »</strong>.
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>ClearSpend ©2026 · 1080 × 1920 px PNG · Génération locale sans filigrane</footer>
+
+  <script>
+    const W = 1080;
+    const H = 1920;
+
+    const COPY = {
+      fr: {
+        subtitle: "5 visuels publicitaires HD (1080 × 1920) prêts à publier",
+        hint: "Astuce : chaque affiche contient déjà une maquette fidèle de ClearSpend en haute définition sans faute d'orthographe. Tu peux aussi appuyer sur « Ma capture » pour placer une vraie capture d'écran de ton téléphone directement dans l'écran, puis sur « Télécharger PNG HD ».",
+        dlAll: "Télécharger tout (5 PNG)",
+        dlOne: "Télécharger PNG HD",
+        upload: "Ma capture",
+        reset: "Maquette",
+        nav: ["Accueil", "Budget", "Insights", "Opérations"],
+        cards: {
+          home: {
+            label: "01 · Accueil",
+            badge: "TABLEAU DE BORD",
+            title: ["Votre budget", "en un coup d'œil"],
+            sub: "Suivez votre reste à vivre en temps réel",
+            status: "Sur la bonne voie",
+            safeLabel: "Reste à vivre ce mois-ci",
+            safeValue: "€1 547,33",
+            safeMeta: "≈ €309 / jour · 5 jours restants",
+            stats: [["Revenus", "€3 580"], ["Dépensé", "€1 582"], ["Épargné", "€450"]],
+            breakdown: "Répartition mensuelle",
+            cats: [
+              ["Logement", "€1 050 / €1 100", 0.95, "#D97706"],
+              ["Épargne", "€450 / €600", 0.75, "#0E6F52"],
+              ["Courses", "€229 / €520", 0.44, "#0E6F52"],
+              ["Loisirs", "€106 / €260", 0.41, "#D97706"]
+            ],
+            recent: "Activité récente",
+            recentItem: "Marché bio & café",
+            recentMeta: "Courses · Aujourd'hui",
+            recentAmt: "-€42,60"
+          },
+          budget: {
+            label: "02 · Budget",
+            badge: "BUDGET & ÉPARGNE",
+            title: ["Maîtrisez", "vos objectifs"],
+            sub: "Catégories, plafonds et épargne simplifiés",
+            goalTitle: "Fonds de sérénité",
+            goalSub: "€3 400 épargnés sur €5 000",
+            goalPct: "68%",
+            section: "Enveloppes mensuelles",
+            rows: [
+              ["Logement", "Reste €50", "€1 050 / €1 100", 0.95, "#D97706"],
+              ["Courses & repas", "Reste €291", "€229 / €520", 0.44, "#0E6F52"],
+              ["Transport", "Reste €85", "€115 / €200", 0.57, "#0E6F52"],
+              ["Loisirs", "Reste €154", "€106 / €260", 0.41, "#0E6F52"]
+            ],
+            cta: "+ Ajouter un objectif"
+          },
+          insights: {
+            label: "03 · Coach IA",
+            badge: "COACH FINANCIER IA",
+            title: ["Des conseils", "taillés pour vous"],
+            sub: "Analysez vos dépenses et économisez plus",
+            screenTitle: "Analyses & Coach IA",
+            screenSub: "Recommandations basées sur ce mois",
+            tipTitle: "Économie détectée : +€84 / mois",
+            tipBody: "Vos dépenses loisirs ont baissé de 18 %. Transférez cette marge vers votre objectif.",
+            userQ: "Comment économiser €150 ce mois ?",
+            aiA: "En limitant les livraisons à 1 fois par semaine et en regroupant 2 abonnements, vous gagnez €156.",
+            metrics: [["-18%", "Loisirs"], ["€156", "Potentiel"]],
+            placeholder: "Posez une question à votre coach…"
+          },
+          transactions: {
+            label: "04 · Opérations",
+            badge: "SUIVI INSTANTANÉ",
+            title: ["Chaque dépense", "sous contrôle"],
+            sub: "Filtrez, modifiez et retrouvez tout en 1 clic",
+            screenTitle: "Opérations",
+            search: "Rechercher une dépense…",
+            chips: ["Tout", "Dépenses", "Revenus"],
+            day1: "Aujourd'hui",
+            tx1: [
+              ["Courses alimentaires", "Courses", "-€64,80", "#E6F4EE", "#0E6F52", "🛒"],
+              ["Salaire mensuel", "Revenu", "+€2 450,00", "#E6F4EE", "#0E6F52", "↗"],
+              ["Café & librairie", "Loisirs", "-€28,50", "#FEF3E2", "#B45309", "☕"]
+            ],
+            day2: "Hier",
+            tx2: [
+              ["Abonnement fibre", "Factures", "-€34,99", "#EDE9FE", "#6D28D9", "⚡"],
+              ["Épargne mensuelle", "Épargne", "+€450,00", "#E6F4EE", "#0E6F52", "★"]
+            ]
+          },
+          multicurrency: {
+            label: "05 · Devises",
+            badge: "INTERNATIONAL",
+            title: ["226 devises.", "3 langues."],
+            sub: "Pensée pour vous, où que vous soyez",
+            screenTitle: "FINANCE PROACTIVE",
+            screenH: "Votre budget,\nenfin lisible et serein.",
+            langLabel: "Langue",
+            currLabel: "Devise principale",
+            currBadge: "226 devises",
+            langs: ["Français", "English", "Español"],
+            currencies: [
+              ["EUR", "Euro"],
+              ["USD", "Dollar américain"],
+              ["DOP", "Peso dominicain"],
+              ["XOF", "Franc CFA"]
+            ],
+            cta: "Commencer →"
+          }
+        }
+      },
+      en: {
+        subtitle: "5 HD store & social promo posters (1080 × 1920)",
+        hint: "Tip: every poster already features a crisp ClearSpend screen with clean typography. Tap \"My screenshot\" to drop your own phone screenshot right inside the device frame, then tap \"Download HD PNG\".",
+        dlAll: "Download all (5 PNG)",
+        dlOne: "Download HD PNG",
+        upload: "My screenshot",
+        reset: "Mockup",
+        nav: ["Home", "Budget", "Insights", "Ledger"],
+        cards: {
+          home: {
+            label: "01 · Home",
+            badge: "DASHBOARD",
+            title: ["Your budget", "at a glance"],
+            sub: "Track what is safe to spend in real time",
+            status: "On track",
+            safeLabel: "Safe to spend this month",
+            safeValue: "$1,547.33",
+            safeMeta: "≈ $309 / day · 5 days left",
+            stats: [["Income", "$3,580"], ["Spent", "$1,582"], ["Saved", "$450"]],
+            breakdown: "Monthly breakdown",
+            cats: [
+              ["Housing", "$1,050 / $1,100", 0.95, "#D97706"],
+              ["Savings", "$450 / $600", 0.75, "#0E6F52"],
+              ["Groceries", "$229 / $520", 0.44, "#0E6F52"],
+              ["Leisure", "$106 / $260", 0.41, "#D97706"]
+            ],
+            recent: "Recent activity",
+            recentItem: "Organic market & café",
+            recentMeta: "Groceries · Today",
+            recentAmt: "-$42.60"
+          },
+          budget: {
+            label: "02 · Budget",
+            badge: "BUDGET & GOALS",
+            title: ["Master every", "savings goal"],
+            sub: "Clear monthly limits & effortless saving",
+            goalTitle: "Emergency fund",
+            goalSub: "$3,400 saved of $5,000",
+            goalPct: "68%",
+            section: "Monthly categories",
+            rows: [
+              ["Housing", "$50 left", "$1,050 / $1,100", 0.95, "#D97706"],
+              ["Groceries & dining", "$291 left", "$229 / $520", 0.44, "#0E6F52"],
+              ["Transit", "$85 left", "$115 / $200", 0.57, "#0E6F52"],
+              ["Leisure", "$154 left", "$106 / $260", 0.41, "#0E6F52"]
+            ],
+            cta: "+ Add a goal"
+          },
+          insights: {
+            label: "03 · AI Coach",
+            badge: "AI BUDGET COACH",
+            title: ["Smart guidance", "made for you"],
+            sub: "Spot savings & keep habits effortless",
+            screenTitle: "Insights & AI Coach",
+            screenSub: "Actionable guidance for this month",
+            tipTitle: "Saving opportunity: +$84 / mo",
+            tipBody: "Leisure spending dropped 18%. Move that surplus straight to your savings goal.",
+            userQ: "How can I save $150 this month?",
+            aiA: "Capping takeout to once a week and trimming 2 unused plans frees up $156.",
+            metrics: [["-18%", "Leisure"], ["$156", "Potential"]],
+            placeholder: "Ask your budget coach…"
+          },
+          transactions: {
+            label: "04 · Ledger",
+            badge: "INSTANT TRACKING",
+            title: ["Every expense", "under control"],
+            sub: "Filter, edit, and find transactions fast",
+            screenTitle: "Transactions",
+            search: "Search expenses…",
+            chips: ["All", "Expenses", "Income"],
+            day1: "Today",
+            tx1: [
+              ["Grocery market", "Groceries", "-$64.80", "#E6F4EE", "#0E6F52", "🛒"],
+              ["Monthly salary", "Income", "+$2,450.00", "#E6F4EE", "#0E6F52", "↗"],
+              ["Books & coffee", "Leisure", "-$28.50", "#FEF3E2", "#B45309", "☕"]
+            ],
+            day2: "Yesterday",
+            tx2: [
+              ["Fiber internet", "Bills", "-$34.99", "#EDE9FE", "#6D28D9", "⚡"],
+              ["Savings transfer", "Savings", "+$450.00", "#E6F4EE", "#0E6F52", "★"]
+            ]
+          },
+          multicurrency: {
+            label: "05 · Currencies",
+            badge: "GLOBAL READY",
+            title: ["226 currencies.", "3 languages."],
+            sub: "Built for you, wherever life takes you",
+            screenTitle: "PROACTIVE FINANCE",
+            screenH: "Your budget,\nclear and serene.",
+            langLabel: "Language",
+            currLabel: "Primary currency",
+            currBadge: "226 currencies",
+            langs: ["Français", "English", "Español"],
+            currencies: [
+              ["USD", "US Dollar"],
+              ["EUR", "Euro"],
+              ["DOP", "Dominican Peso"],
+              ["CAD", "Canadian Dollar"]
+            ],
+            cta: "Get started →"
+          }
+        }
+      },
+      es: {
+        subtitle: "5 pósters publicitarios HD (1080 × 1920) listos para publicar",
+        hint: "Consejo: cada póster ya incluye una vista fiel de ClearSpend sin errores. Pulsa \"Mi captura\" para insertar tu propia captura dentro del teléfono y luego \"Descargar PNG HD\".",
+        dlAll: "Descargar todo (5 PNG)",
+        dlOne: "Descargar PNG HD",
+        upload: "Mi captura",
+        reset: "Maqueta",
+        nav: ["Inicio", "Presup.", "Coach", "Movim."],
+        cards: {
+          home: {
+            label: "01 · Inicio",
+            badge: "PANEL PRINCIPAL",
+            title: ["Tu presupuesto", "de un vistazo"],
+            sub: "Controla tu saldo disponible en tiempo real",
+            status: "En buen camino",
+            safeLabel: "Disponible este mes",
+            safeValue: "$1,547.33",
+            safeMeta: "≈ $309 / día · 5 días restantes",
+            stats: [["Ingresos", "$3,580"], ["Gastos", "$1,582"], ["Ahorro", "$450"]],
+            breakdown: "Resumen mensual",
+            cats: [
+              ["Vivienda", "$1,050 / $1,100", 0.95, "#D97706"],
+              ["Ahorro", "$450 / $600", 0.75, "#0E6F52"],
+              ["Mercado", "$229 / $520", 0.44, "#0E6F52"],
+              ["Ocio", "$106 / $260", 0.41, "#D97706"]
+            ],
+            recent: "Actividad reciente",
+            recentItem: "Mercado orgánico y café",
+            recentMeta: "Mercado · Hoy",
+            recentAmt: "-$42.60"
+          },
+          budget: {
+            label: "02 · Presupuesto",
+            badge: "METAS Y AHORRO",
+            title: ["Domina cada", "objetivo"],
+            sub: "Límites claros y ahorro sin complicaciones",
+            goalTitle: "Fondo de tranquilidad",
+            goalSub: "$3,400 ahorrados de $5,000",
+            goalPct: "68%",
+            section: "Categorías mensuales",
+            rows: [
+              ["Vivienda", "Quedan $50", "$1,050 / $1,100", 0.95, "#D97706"],
+              ["Mercado y comida", "Quedan $291", "$229 / $520", 0.44, "#0E6F52"],
+              ["Transporte", "Quedan $85", "$115 / $200", 0.57, "#0E6F52"],
+              ["Ocio", "Quedan $154", "$106 / $260", 0.41, "#0E6F52"]
+            ],
+            cta: "+ Añadir meta"
+          },
+          insights: {
+            label: "03 · Coach IA",
+            badge: "COACH FINANCIERO IA",
+            title: ["Consejos claros", "para ti"],
+            sub: "Analiza tus gastos y ahorra cada mes",
+            screenTitle: "Análisis y Coach IA",
+            screenSub: "Recomendaciones según este mes",
+            tipTitle: "Ahorro detectado: +$84 / mes",
+            tipBody: "Tus gastos en ocio bajaron un 18 %. Mueve ese margen a tu meta de ahorro.",
+            userQ: "¿Cómo ahorro $150 este mes?",
+            aiA: "Limitando pedidos a 1 vez por semana y pausando 2 suscripciones liberas $156.",
+            metrics: [["-18%", "Ocio"], ["$156", "Potencial"]],
+            placeholder: "Pregunta a tu coach…"
+          },
+          transactions: {
+            label: "04 · Movimientos",
+            badge: "CONTROL TOTAL",
+            title: ["Cada gasto", "bajo control"],
+            sub: "Filtra, edita y encuentra todo al instante",
+            screenTitle: "Movimientos",
+            search: "Buscar un gasto…",
+            chips: ["Todo", "Gastos", "Ingresos"],
+            day1: "Hoy",
+            tx1: [
+              ["Supermercado", "Mercado", "-$64.80", "#E6F4EE", "#0E6F52", "🛒"],
+              ["Salario mensual", "Ingreso", "+$2,450.00", "#E6F4EE", "#0E6F52", "↗"],
+              ["Café y librería", "Ocio", "-$28.50", "#FEF3E2", "#B45309", "☕"]
+            ],
+            day2: "Ayer",
+            tx2: [
+              ["Internet fibra", "Facturas", "-$34.99", "#EDE9FE", "#6D28D9", "⚡"],
+              ["Ahorro mensual", "Ahorro", "+$450.00", "#E6F4EE", "#0E6F52", "★"]
+            ]
+          },
+          multicurrency: {
+            label: "05 · Divisas",
+            badge: "GLOBAL",
+            title: ["226 divisas.", "3 idiomas."],
+            sub: "Hecha para ti, estés donde estés",
+            screenTitle: "FINANZAS PROACTIVAS",
+            screenH: "Tu presupuesto,\nclaro y sereno.",
+            langLabel: "Idioma",
+            currLabel: "Moneda principal",
+            currBadge: "226 divisas",
+            langs: ["Français", "English", "Español"],
+            currencies: [
+              ["USD", "Dólar estadounidense"],
+              ["EUR", "Euro"],
+              ["DOP", "Peso dominicano"],
+              ["MXN", "Peso mexicano"]
+            ],
+            cta: "Empezar →"
+          }
+        }
+      }
+    };
+
+    const ORDER = ["home", "budget", "insights", "transactions", "multicurrency"];
+    let currentLang = "fr";
+    const uploadedImages = {};
+    const canvasMap = {};
+
+    function rr(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawWrapped(ctx, text, x, y, maxW, lh) {
+      const words = text.split(" ");
+      let line = "";
+      let cy = y;
+      for (const word of words) {
+        const test = line ? line + " " + word : word;
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line, x, cy);
+          line = word;
+          cy += lh;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, cy);
+      return cy + lh;
+    }
+
+    function drawBackground(ctx, id) {
+      if (id === "home") {
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, "#E7F4EE");
+        g.addColorStop(0.5, "#F6FAF8");
+        g.addColorStop(1, "#FFFFFF");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = "rgba(14, 111, 82, 0.08)";
+        ctx.beginPath();
+        ctx.arc(W * 0.92, H * 0.14, 340, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(16, 185, 129, 0.10)";
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.72);
+        ctx.bezierCurveTo(W * 0.35, H * 0.62, W * 0.7, H * 0.84, W, H * 0.70);
+        ctx.lineTo(W, H);
+        ctx.lineTo(0, H);
+        ctx.closePath();
+        ctx.fill();
+      } else if (id === "budget") {
+        const g = ctx.createLinearGradient(0, 0, W * 0.6, H);
+        g.addColorStop(0, "#0A4A37");
+        g.addColorStop(0.55, "#0E6F52");
+        g.addColorStop(1, "#138A67");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        const rg = ctx.createRadialGradient(W * 0.5, H * 0.6, 80, W * 0.5, H * 0.6, 540);
+        rg.addColorStop(0, "rgba(52, 211, 153, 0.34)");
+        rg.addColorStop(1, "rgba(52, 211, 153, 0)");
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, W, H);
+      } else if (id === "insights") {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, "#09110E");
+        g.addColorStop(0.55, "#0F1D18");
+        g.addColorStop(1, "#0B1512");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        const rg = ctx.createRadialGradient(W * 0.5, H * 0.56, 60, W * 0.5, H * 0.56, 560);
+        rg.addColorStop(0, "rgba(52, 211, 153, 0.25)");
+        rg.addColorStop(1, "rgba(52, 211, 153, 0)");
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, W, H);
+      } else if (id === "transactions") {
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, "#F2F5F3");
+        g.addColorStop(0.6, "#E4EFE9");
+        g.addColorStop(1, "#D5E8DF");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = "rgba(14, 111, 82, 0.09)";
+        ctx.beginPath();
+        ctx.arc(W * 0.12, H * 0.88, 380, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, "#0B3A2C");
+        g.addColorStop(0.55, "#0E6F52");
+        g.addColorStop(1, "#0B4D3A");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        const rg = ctx.createRadialGradient(W * 0.8, H * 0.22, 20, W * 0.8, H * 0.22, 420);
+        rg.addColorStop(0, "rgba(251, 191, 36, 0.22)");
+        rg.addColorStop(1, "rgba(251, 191, 36, 0)");
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    function drawHeader(ctx, id, c) {
+      const dark = id === "budget" || id === "insights" || id === "multicurrency";
+      ctx.textAlign = "center";
+
+      // Pill badge
+      ctx.font = "700 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      const bw = ctx.measureText(c.badge).width + 54;
+      const bx = (W - bw) / 2;
+      rr(ctx, bx, 108, bw, 50, 25);
+      ctx.fillStyle = dark ? "rgba(52, 211, 153, 0.18)" : "rgba(14, 111, 82, 0.11)";
+      ctx.fill();
+      ctx.strokeStyle = dark ? "rgba(52, 211, 153, 0.35)" : "rgba(14, 111, 82, 0.20)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = dark ? "#6EE7B7" : "#0E6F52";
+      ctx.fillText(c.badge, W / 2, 141);
+
+      // Headline
+      ctx.font = "800 76px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillStyle = dark ? "#FFFFFF" : "#10211B";
+      ctx.fillText(c.title[0], W / 2, 250);
+      ctx.fillText(c.title[1], W / 2, 336);
+
+      // Subtitle
+      ctx.font = "500 32px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillStyle = dark ? "rgba(232, 248, 241, 0.84)" : "#486058";
+      ctx.fillText(c.sub, W / 2, 408);
+
+      // Bottom brand wordmark
+      ctx.font = "700 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillStyle = dark ? "rgba(255,255,255,0.72)" : "rgba(16,33,27,0.58)";
+      ctx.fillText("ClearSpend", W / 2, 1872);
+    }
+
+    function drawBottomNav(ctx, sx, sy, sw, sh, activeIdx, labels, dark) {
+      const nh = 98;
+      const ny = sy + sh - nh;
+      ctx.fillStyle = dark ? "#121E19" : "#FFFFFF";
+      ctx.fillRect(sx, ny, sw, nh);
+      ctx.fillStyle = dark ? "rgba(255,255,255,0.08)" : "rgba(16,33,27,0.07)";
+      ctx.fillRect(sx, ny, sw, 2);
+
+      const icons = ["⊞", "◫", "✦", "☰"];
+      const step = sw / 4;
+      ctx.textAlign = "center";
+      labels.forEach((lbl, i) => {
+        const cx = sx + step * i + step / 2;
+        const active = i === activeIdx;
+        if (active) {
+          rr(ctx, cx - 44, ny + 12, 88, 40, 20);
+          ctx.fillStyle = dark ? "rgba(52, 211, 153, 0.22)" : "#DFF2EA";
+          ctx.fill();
+        }
+        ctx.font = "700 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+        ctx.fillStyle = active ? (dark ? "#34D399" : "#0E6F52") : (dark ? "#7F998E" : "#647B73");
+        ctx.fillText(icons[i], cx, ny + 41);
+
+        ctx.font = (active ? "700" : "500") + " 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+        ctx.fillText(lbl, cx, ny + 76);
+      });
+    }
+
+    function drawStatusBar(ctx, sx, sy, sw, dark) {
+      ctx.fillStyle = dark ? "#E8F5EF" : "#10211B";
+      ctx.font = "600 20px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("9:41", sx + 34, sy + 38);
+      ctx.textAlign = "right";
+      ctx.fillText("5G  100%", sx + sw - 34, sy + 38);
+    }
+
+    function drawHomeScreen(ctx, sx, sy, sw, sh, c, nav) {
+      ctx.fillStyle = "#F5F8F6";
+      ctx.fillRect(sx, sy, sw, sh);
+      drawStatusBar(ctx, sx, sy, sw, false);
+
+      // Header row
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#10211B";
+      ctx.font = "800 32px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText("ClearSpend", sx + 32, sy + 96);
+
+      rr(ctx, sx + sw - 82, sy + 60, 50, 50, 25);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#0E6F52";
+      ctx.font = "700 24px sans-serif";
+      ctx.fillText("⚙", sx + sw - 57, sy + 93);
+
+      // Hero safe-to-spend card
+      const pad = 28;
+      const cw = sw - pad * 2;
+      rr(ctx, sx + pad, sy + 132, cw, 258, 30);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+
+      // Pill
+      ctx.textAlign = "left";
+      ctx.font = "700 18px sans-serif";
+      const pw = ctx.measureText(c.status).width + 32;
+      rr(ctx, sx + pad + 26, sy + 158, pw, 36, 18);
+      ctx.fillStyle = "#DFF2EA";
+      ctx.fill();
+      ctx.fillStyle = "#0E6F52";
+      ctx.fillText(c.status, sx + pad + 42, sy + 182);
+
+      ctx.fillStyle = "#5B726A";
+      ctx.font = "500 22px sans-serif";
+      ctx.fillText(c.safeLabel, sx + pad + 26, sy + 228);
+
+      ctx.fillStyle = "#0F1E18";
+      ctx.font = "800 54px sans-serif";
+      ctx.fillText(c.safeValue, sx + pad + 26, sy + 294);
+
+      ctx.fillStyle = "#698077";
+      ctx.font = "500 20px sans-serif";
+      ctx.fillText(c.safeMeta, sx + pad + 26, sy + 344);
+
+      // Gauge arc
+      const gx = sx + pad + cw - 102;
+      const gy = sy + 262;
+      const gr = 68;
+      ctx.lineWidth = 15;
+      ctx.strokeStyle = "#E7EFEA";
+      ctx.beginPath();
+      ctx.arc(gx, gy, gr, Math.PI * 0.75, Math.PI * 2.25);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#0E6F52";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(gx, gy, gr, Math.PI * 0.75, Math.PI * (0.75 + 1.5 * 0.56));
+      ctx.stroke();
+      ctx.lineCap = "butt";
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#0E6F52";
+      ctx.font = "800 28px sans-serif";
+      ctx.fillText("56%", gx, gy + 10);
+
+      // 3 Stat mini cards
+      const gap = 16;
+      const mw = (cw - gap * 2) / 3;
+      const statIcons = ["↓", "↑", "★"];
+      c.stats.forEach((s, i) => {
+        const mx = sx + pad + i * (mw + gap);
+        const my = sy + 412;
+        rr(ctx, mx, my, mw, 138, 24);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+
+        rr(ctx, mx + 18, my + 18, 42, 42, 13);
+        ctx.fillStyle = i === 1 ? "#F1F5F3" : "#DFF2EA";
+        ctx.fill();
+        ctx.textAlign = "center";
+        ctx.fillStyle = i === 1 ? "#33473F" : "#0E6F52";
+        ctx.font = "700 22px sans-serif";
+        ctx.fillText(statIcons[i], mx + 39, my + 46);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#677F76";
+        ctx.font = "500 18px sans-serif";
+        ctx.fillText(s[0], mx + 18, my + 86);
+        ctx.fillStyle = "#10211B";
+        ctx.font = "800 27px sans-serif";
+        ctx.fillText(s[1], mx + 18, my + 120);
+      });
+
+      // Breakdown card
+      rr(ctx, sx + pad, sy + 572, cw, 344, 30);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#10211B";
+      ctx.font = "700 27px sans-serif";
+      ctx.fillText(c.breakdown, sx + pad + 26, sy + 622);
+
+      c.cats.forEach((cat, i) => {
+        const ry = sy + 668 + i * 60;
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#1F332B";
+        ctx.font = "600 21px sans-serif";
+        ctx.fillText(cat[0], sx + pad + 26, ry);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#61776F";
+        ctx.font = "500 19px sans-serif";
+        ctx.fillText(cat[1], sx + pad + cw - 26, ry);
+
+        const bx = sx + pad + 26;
+        const bw = cw - 52;
+        rr(ctx, bx, ry + 13, bw, 13, 6.5);
+        ctx.fillStyle = "#E8F0EC";
+        ctx.fill();
+        rr(ctx, bx, ry + 13, bw * cat[2], 13, 6.5);
+        ctx.fillStyle = cat[3];
+        ctx.fill();
+      });
+
+      // Recent activity card
+      rr(ctx, sx + pad, sy + 936, cw, 152, 28);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#10211B";
+      ctx.font = "700 24px sans-serif";
+      ctx.fillText(c.recent, sx + pad + 26, sy + 980);
+
+      rr(ctx, sx + pad + 26, sy + 1002, 58, 58, 18);
+      ctx.fillStyle = "#FEF3E2";
+      ctx.fill();
+      ctx.textAlign = "center";
+      ctx.font = "28px sans-serif";
+      ctx.fillText("☕", sx + pad + 55, sy + 1041);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#10211B";
+      ctx.font = "700 22px sans-serif";
+      ctx.fillText(c.recentItem, sx + pad + 100, sy + 1026);
+      ctx.fillStyle = "#677F76";
+      ctx.font = "500 18px sans-serif";
+      ctx.fillText(c.recentMeta, sx + pad + 100, sy + 1054);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#B45309";
+      ctx.font = "700 23px sans-serif";
+      ctx.fillText(c.recentAmt, sx + pad + cw - 26, sy + 1038);
+
+      drawBottomNav(ctx, sx, sy, sw, sh, 0, nav, false);
+    }
+
+    function drawBudgetScreen(ctx, sx, sy, sw, sh, c, nav) {
+      ctx.fillStyle = "#F5F8F6";
+      ctx.fillRect(sx, sy, sw, sh);
+      drawStatusBar(ctx, sx, sy, sw, false);
+
+      const pad = 28;
+      const cw = sw - pad * 2;
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#10211B";
+      ctx.font = "800 34px sans-serif";
+      ctx.fillText(nav[1], sx + pad, sy + 100);
+
+      // Goal Hero card
+      rr(ctx, sx + pad, sy + 132, cw, 224, 30);
+      const gg = ctx.createLinearGradient(sx + pad, sy + 132, sx + pad + cw, sy + 356);
+      gg.addColorStop(0, "#0E6F52");
+      gg.addColorStop(1, "#13936C");
+      ctx.fillStyle = gg;
+      ctx.fill();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 30px sans-serif";
+      ctx.fillText(c.goalTitle, sx + pad + 28, sy + 196);
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.font = "500 21px sans-serif";
+      ctx.fillText(c.goalSub, sx + pad + 28, sy + 236);
+
+      rr(ctx, sx + pad + 28, sy + 272, cw - 210, 14, 7);
+      ctx.fillStyle = "rgba(255,255,255,0.24)";
+      ctx.fill();
+      rr(ctx, sx + pad + 28, sy + 272, (cw - 210) * 0.68, 14, 7);
+      ctx.fillStyle = "#A7F3D0";
+      ctx.fill();
+
+      const rx = sx + pad + cw - 88;
+      const ry = sy + 244;
+      ctx.lineWidth = 14;
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.beginPath();
+      ctx.arc(rx, ry, 58, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(rx, ry, 58, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.68);
+      ctx.stroke();
+      ctx.lineCap = "butt";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 26px sans-serif";
+      ctx.fillText(c.goalPct, rx, ry + 10);
+
+      // Section label
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#10211B";
+      ctx.font = "700 27px sans-serif";
+      ctx.fillText(c.section, sx + pad, sy + 410);
+
+      // Category cards
+      c.rows.forEach((row, i) => {
+        const y = sy + 440 + i * 138;
+        rr(ctx, sx + pad, y, cw, 118, 26);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#10211B";
+        ctx.font = "700 24px sans-serif";
+        ctx.fillText(row[0], sx + pad + 26, y + 44);
+        ctx.fillStyle = "#0E6F52";
+        ctx.font = "600 19px sans-serif";
+        ctx.fillText(row[1], sx + pad + 26, y + 73);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#5B726A";
+        ctx.font = "600 20px sans-serif";
+        ctx.fillText(row[2], sx + pad + cw - 26, y + 44);
+
+        rr(ctx, sx + pad + 26, y + 88, cw - 52, 13, 6.5);
+        ctx.fillStyle = "#E8F0EC";
+        ctx.fill();
+        rr(ctx, sx + pad + 26, y + 88, (cw - 52) * row[3], 13, 6.5);
+        ctx.fillStyle = row[4];
+        ctx.fill();
+      });
+
+      // CTA button
+      rr(ctx, sx + pad, sy + 1006, cw, 74, 24);
+      ctx.fillStyle = "#0E6F52";
+      ctx.fill();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 24px sans-serif";
+      ctx.fillText(c.cta, sx + sw / 2, sy + 1052);
+
+      drawBottomNav(ctx, sx, sy, sw, sh, 1, nav, false);
+    }
+
+    function drawInsightsScreen(ctx, sx, sy, sw, sh, c, nav) {
+      ctx.fillStyle = "#0E1714";
+      ctx.fillRect(sx, sy, sw, sh);
+      drawStatusBar(ctx, sx, sy, sw, true);
+
+      const pad = 28;
+      const cw = sw - pad * 2;
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#F3FAF6";
+      ctx.font = "800 32px sans-serif";
+      ctx.fillText(c.screenTitle, sx + pad, sy + 98);
+      ctx.fillStyle = "#8AA69A";
+      ctx.font = "500 19px sans-serif";
+      ctx.fillText(c.screenSub, sx + pad, sy + 128);
+
+      rr(ctx, sx + sw - 82, sy + 64, 52, 52, 26);
+      ctx.fillStyle = "#34D399";
+      ctx.fill();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#07281D";
+      ctx.font = "800 26px sans-serif";
+      ctx.fillText("↻", sx + sw - 56, sy + 99);
+
+      // Highlight insight card
+      rr(ctx, sx + pad, sy + 162, cw, 224, 30);
+      const ig = ctx.createLinearGradient(sx + pad, sy + 162, sx + pad + cw, sy + 386);
+      ig.addColorStop(0, "#12382B");
+      ig.addColorStop(1, "#182923");
+      ctx.fillStyle = ig;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      rr(ctx, sx + pad + 26, sy + 188, 52, 52, 16);
+      ctx.fillStyle = "rgba(52, 211, 153, 0.22)";
+      ctx.fill();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#6EE7B7";
+      ctx.font = "700 26px sans-serif";
+      ctx.fillText("✦", sx + pad + 52, sy + 223);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#6EE7B7";
+      ctx.font = "800 26px sans-serif";
+      ctx.fillText(c.tipTitle, sx + pad + 94, sy + 223);
+
+      ctx.fillStyle = "#D7EAE1";
+      ctx.font = "500 23px sans-serif";
+      drawWrapped(ctx, c.tipBody, sx + pad + 26, sy + 286, cw - 52, 34);
+
+      // Mini metrics strip
+      const mg = 14;
+      const mw = (cw - mg) / 2;
+      c.metrics.forEach((m, i) => {
+        const mx = sx + pad + i * (mw + mg);
+        rr(ctx, mx, sy + 410, mw, 114, 24);
+        ctx.fillStyle = "#16241F";
+        ctx.fill();
+        ctx.fillStyle = "#34D399";
+        ctx.font = "800 36px sans-serif";
+        ctx.fillText(m[0], mx + 24, sy + 462);
+        ctx.fillStyle = "#95B0A4";
+        ctx.font = "500 20px sans-serif";
+        ctx.fillText(m[1], mx + 24, sy + 498);
+      });
+
+      // Coach chat container
+      rr(ctx, sx + pad, sy + 548, cw, 536, 30);
+      ctx.fillStyle = "#16241F";
+      ctx.fill();
+
+      ctx.fillStyle = "#F3FAF6";
+      ctx.font = "700 26px sans-serif";
+      ctx.fillText("Coach Budget", sx + pad + 26, sy + 598);
+
+      // User bubble
+      rr(ctx, sx + pad + 120, sy + 634, cw - 146, 98, 24);
+      ctx.fillStyle = "#0E6F52";
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "600 22px sans-serif";
+      drawWrapped(ctx, c.userQ, sx + pad + 144, sy + 676, cw - 190, 30);
+
+      // AI bubble
+      rr(ctx, sx + pad + 26, sy + 754, cw - 86, 174, 24);
+      ctx.fillStyle = "#1F332B";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.25)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#E7F6EF";
+      ctx.font = "500 22px sans-serif";
+      drawWrapped(ctx, c.aiA, sx + pad + 50, sy + 798, cw - 134, 33);
+
+      // Input bar
+      rr(ctx, sx + pad + 24, sy + 980, cw - 118, 76, 24);
+      ctx.fillStyle = "#0E1714";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#87A196";
+      ctx.font = "500 21px sans-serif";
+      ctx.fillText(c.placeholder, sx + pad + 48, sy + 1026);
+
+      rr(ctx, sx + pad + cw - 82, sy + 982, 68, 72, 24);
+      ctx.fillStyle = "#34D399";
+      ctx.fill();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#07281D";
+      ctx.font = "800 28px sans-serif";
+      ctx.fillText("➤", sx + pad + cw - 48, sy + 1028);
+
+      drawBottomNav(ctx, sx, sy, sw, sh, 2, nav, true);
+    }
+
+    function drawTransactionsScreen(ctx, sx, sy, sw, sh, c, nav) {
+      ctx.fillStyle = "#F5F8F6";
+      ctx.fillRect(sx, sy, sw, sh);
+      drawStatusBar(ctx, sx, sy, sw, false);
+
+      const pad = 28;
+      const cw = sw - pad * 2;
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#10211B";
+      ctx.font = "800 34px sans-serif";
+      ctx.fillText(c.screenTitle, sx + pad, sy + 100);
+
+      // Search bar
+      rr(ctx, sx + pad, sy + 128, cw, 68, 22);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.fillStyle = "#6B8279";
+      ctx.font = "500 22px sans-serif";
+      ctx.fillText("⌕  " + c.search, sx + pad + 26, sy + 170);
+
+      // Filter chips
+      let cx = sx + pad;
+      c.chips.forEach((chip, i) => {
+        ctx.font = "700 20px sans-serif";
+        const w = ctx.measureText(chip).width + 44;
+        rr(ctx, cx, sy + 216, w, 48, 24);
+        ctx.fillStyle = i === 0 ? "#0E6F52" : "#FFFFFF";
+        ctx.fill();
+        ctx.textAlign = "center";
+        ctx.fillStyle = i === 0 ? "#FFFFFF" : "#385047";
+        ctx.fillText(chip, cx + w / 2, sy + 247);
+        cx += w + 12;
+      });
+
+      // Group 1
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#5B726A";
+      ctx.font = "700 20px sans-serif";
+      ctx.fillText(c.day1, sx + pad + 6, sy + 308);
+
+      rr(ctx, sx + pad, sy + 328, cw, 356, 28);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+
+      c.tx1.forEach((tx, i) => {
+        const y = sy + 346 + i * 112;
+        if (i > 0) {
+          ctx.fillStyle = "#EEF3F0";
+          ctx.fillRect(sx + pad + 98, y - 6, cw - 124, 2);
+        }
+        rr(ctx, sx + pad + 22, y + 12, 62, 62, 19);
+        ctx.fillStyle = tx[3];
+        ctx.fill();
+        ctx.textAlign = "center";
+        ctx.fillStyle = tx[4];
+        ctx.font = "700 26px sans-serif";
+        ctx.fillText(tx[5], sx + pad + 53, y + 52);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#10211B";
+        ctx.font = "700 22px sans-serif";
+        ctx.fillText(tx[0], sx + pad + 102, y + 39);
+        ctx.fillStyle = "#6B8279";
+        ctx.font = "500 19px sans-serif";
+        ctx.fillText(tx[1], sx + pad + 102, y + 68);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = tx[2].startsWith("+") ? "#0E6F52" : "#1D2F28";
+        ctx.font = "700 23px sans-serif";
+        ctx.fillText(tx[2], sx + pad + cw - 24, y + 52);
+      });
+
+      // Group 2
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#5B726A";
+      ctx.font = "700 20px sans-serif";
+      ctx.fillText(c.day2, sx + pad + 6, sy + 728);
+
+      rr(ctx, sx + pad, sy + 748, cw, 244, 28);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+
+      c.tx2.forEach((tx, i) => {
+        const y = sy + 768 + i * 112;
+        if (i > 0) {
+          ctx.fillStyle = "#EEF3F0";
+          ctx.fillRect(sx + pad + 98, y - 6, cw - 124, 2);
+        }
+        rr(ctx, sx + pad + 22, y + 12, 62, 62, 19);
+        ctx.fillStyle = tx[3];
+        ctx.fill();
+        ctx.textAlign = "center";
+        ctx.fillStyle = tx[4];
+        ctx.font = "700 26px sans-serif";
+        ctx.fillText(tx[5], sx + pad + 53, y + 52);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#10211B";
+        ctx.font = "700 22px sans-serif";
+        ctx.fillText(tx[0], sx + pad + 102, y + 39);
+        ctx.fillStyle = "#6B8279";
+        ctx.font = "500 19px sans-serif";
+        ctx.fillText(tx[1], sx + pad + 102, y + 68);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = tx[2].startsWith("+") ? "#0E6F52" : "#1D2F28";
+        ctx.font = "700 23px sans-serif";
+        ctx.fillText(tx[2], sx + pad + cw - 24, y + 52);
+      });
+
+      drawBottomNav(ctx, sx, sy, sw, sh, 3, nav, false);
+    }
+
+    function drawMultiCurrencyScreen(ctx, sx, sy, sw, sh, c) {
+      ctx.fillStyle = "#F5F8F6";
+      ctx.fillRect(sx, sy, sw, sh);
+      drawStatusBar(ctx, sx, sy, sw, false);
+
+      const pad = 28;
+      const cw = sw - pad * 2;
+
+      // Top wave banner
+      rr(ctx, sx + pad, sy + 72, cw, 226, 30);
+      const bg = ctx.createLinearGradient(sx + pad, sy + 72, sx + pad + cw, sy + 298);
+      bg.addColorStop(0, "#0C5740");
+      bg.addColorStop(1, "#18956E");
+      ctx.fillStyle = bg;
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      ctx.beginPath();
+      ctx.arc(sx + pad + cw - 70, sy + 130, 110, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#A7F3D0";
+      ctx.font = "700 18px sans-serif";
+      ctx.fillText(c.screenTitle, sx + pad + 26, sy + 128);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 34px sans-serif";
+      c.screenH.split("\n").forEach((ln, i) => {
+        ctx.fillText(ln, sx + pad + 26, sy + 178 + i * 44);
+      });
+
+      // Language card
+      rr(ctx, sx + pad, sy + 324, cw, 166, 28);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.fillStyle = "#10211B";
+      ctx.font = "700 22px sans-serif";
+      ctx.fillText(c.langLabel, sx + pad + 24, sy + 368);
+
+      const lg = 12;
+      const lw = (cw - 48 - lg * 2) / 3;
+      c.langs.forEach((l, i) => {
+        const lx = sx + pad + 24 + i * (lw + lg);
+        rr(ctx, lx, sy + 394, lw, 64, 18);
+        ctx.fillStyle = i === 0 ? "#0E6F52" : "#F1F5F3";
+        ctx.fill();
+        ctx.textAlign = "center";
+        ctx.fillStyle = i === 0 ? "#FFFFFF" : "#30463E";
+        ctx.font = "700 20px sans-serif";
+        ctx.fillText(l, lx + lw / 2, sy + 434);
+      });
+
+      // Currency list card
+      rr(ctx, sx + pad, sy + 514, cw, 474, 28);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#10211B";
+      ctx.font = "700 22px sans-serif";
+      ctx.fillText(c.currLabel, sx + pad + 24, sy + 560);
+
+      const bw = ctx.measureText(c.currBadge).width + 24;
+      rr(ctx, sx + pad + cw - 24 - bw, sy + 534, bw, 36, 18);
+      ctx.fillStyle = "#DFF2EA";
+      ctx.fill();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#0E6F52";
+      ctx.font = "700 17px sans-serif";
+      ctx.fillText(c.currBadge, sx + pad + cw - 24 - bw / 2, sy + 558);
+
+      c.currencies.forEach((cur, i) => {
+        const y = sy + 592 + i * 94;
+        rr(ctx, sx + pad + 22, y, cw - 44, 78, 20);
+        ctx.fillStyle = i === 0 ? "#EAF6F1" : "#F5F8F6";
+        ctx.fill();
+        if (i === 0) {
+          ctx.strokeStyle = "#0E6F52";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+        rr(ctx, sx + pad + 38, y + 14, 76, 50, 14);
+        ctx.fillStyle = i === 0 ? "#0E6F52" : "#DCEBE4";
+        ctx.fill();
+        ctx.textAlign = "center";
+        ctx.fillStyle = i === 0 ? "#FFFFFF" : "#0E6F52";
+        ctx.font = "800 19px sans-serif";
+        ctx.fillText(cur[0], sx + pad + 76, y + 46);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#10211B";
+        ctx.font = "700 22px sans-serif";
+        ctx.fillText(cur[1], sx + pad + 132, y + 47);
+
+        if (i === 0) {
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#0E6F52";
+          ctx.font = "800 26px sans-serif";
+          ctx.fillText("✓", sx + pad + cw - 44, y + 48);
+        }
+      });
+
+      // CTA
+      rr(ctx, sx + pad, sy + 1018, cw, 82, 26);
+      ctx.fillStyle = "#0E6F52";
+      ctx.fill();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 26px sans-serif";
+      ctx.fillText(c.cta, sx + sw / 2, sy + 1068);
+
+      // Home indicator pill
+      rr(ctx, sx + sw / 2 - 70, sy + sh - 28, 140, 8, 4);
+      ctx.fillStyle = "#C3D1CB";
+      ctx.fill();
+    }
+
+    function drawPoster(id) {
+      const canvas = canvasMap[id];
+      const ctx = canvas.getContext("2d");
+      const pack = COPY[currentLang];
+      const c = pack.cards[id];
+
+      ctx.clearRect(0, 0, W, H);
+      drawBackground(ctx, id);
+      drawHeader(ctx, id, c);
+
+      // Phone dimensions
+      const pw = 668;
+      const ph = 1328;
+      const px = (W - pw) / 2;
+      const py = 482;
+      const bezel = 22;
+
+      // Shadow
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.34)";
+      ctx.shadowBlur = 70;
+      ctx.shadowOffsetY = 28;
+      rr(ctx, px, py, pw, ph, 78);
+      ctx.fillStyle = "#161B19";
+      ctx.fill();
+      ctx.restore();
+
+      // Side buttons
+      ctx.fillStyle = "#2A3330";
+      rr(ctx, px - 6, py + 240, 6, 92, 3); ctx.fill();
+      rr(ctx, px - 6, py + 356, 6, 150, 3); ctx.fill();
+      rr(ctx, px + pw, py + 310, 6, 118, 3); ctx.fill();
+
+      // Titanium outer ring
+      rr(ctx, px, py, pw, ph, 78);
+      ctx.strokeStyle = "#3A4540";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Inner screen clip
+      const sx = px + bezel;
+      const sy = py + bezel;
+      const sw = pw - bezel * 2;
+      const sh = ph - bezel * 2;
+
+      ctx.save();
+      rr(ctx, sx, sy, sw, sh, 58);
+      ctx.clip();
+
+      const customImg = uploadedImages[id];
+      if (customImg) {
+        const ir = customImg.width / customImg.height;
+        const sr = sw / sh;
+        let dw, dh, dx, dy;
+        if (ir > sr) {
+          dh = sh; dw = sh * ir; dx = sx - (dw - sw) / 2; dy = sy;
+        } else {
+          dw = sw; dh = sw / ir; dx = sx; dy = sy - (dh - sh) / 2;
+        }
+        ctx.drawImage(customImg, dx, dy, dw, dh);
+      } else {
+        if (id === "home") drawHomeScreen(ctx, sx, sy, sw, sh, c, pack.nav);
+        else if (id === "budget") drawBudgetScreen(ctx, sx, sy, sw, sh, c, pack.nav);
+        else if (id === "insights") drawInsightsScreen(ctx, sx, sy, sw, sh, c, pack.nav);
+        else if (id === "transactions") drawTransactionsScreen(ctx, sx, sy, sw, sh, c, pack.nav);
+        else drawMultiCurrencyScreen(ctx, sx, sy, sw, sh, c);
+      }
+
+      // Punch-hole camera
+      ctx.fillStyle = "#101412";
+      ctx.beginPath();
+      ctx.arc(sx + sw / 2, sy + 28, 12, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function downloadPoster(id) {
+      const canvas = canvasMap[id];
+      const link = document.createElement("a");
+      link.download = `clearspend-${currentLang}-${id}-1080x1920.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function buildUI() {
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      const pack = COPY[currentLang];
+      document.getElementById("subtitleText").textContent = pack.subtitle;
+      document.getElementById("hintText").textContent = pack.hint;
+      document.getElementById("downloadAllBtn").textContent = pack.dlAll;
+
+      ORDER.forEach((id) => {
+        const card = document.createElement("article");
+        card.className = "poster-card";
+
+        const wrap = document.createElement("div");
+        wrap.className = "canvas-wrap";
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        wrap.appendChild(canvas);
+        canvasMap[id] = canvas;
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const strong = document.createElement("strong");
+        strong.textContent = pack.cards[id].label;
+        const span = document.createElement("span");
+        span.textContent = "1080 × 1920 PNG";
+        meta.append(strong, span);
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept = "image/*";
+        fileInput.addEventListener("change", (ev) => {
+          const file = ev.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              uploadedImages[id] = img;
+              drawPoster(id);
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        const uploadBtn = document.createElement("button");
+        uploadBtn.className = "btn btn-ghost";
+        uploadBtn.textContent = pack.upload;
+        uploadBtn.addEventListener("click", () => fileInput.click());
+
+        const resetBtn = document.createElement("button");
+        resetBtn.className = "btn btn-ghost";
+        resetBtn.textContent = pack.reset;
+        resetBtn.addEventListener("click", () => {
+          delete uploadedImages[id];
+          fileInput.value = "";
+          drawPoster(id);
+        });
+
+        const dlBtn = document.createElement("button");
+        dlBtn.className = "btn btn-primary btn-dl";
+        dlBtn.textContent = pack.dlOne;
+        dlBtn.addEventListener("click", () => downloadPoster(id));
+
+        actions.append(uploadBtn, resetBtn, dlBtn, fileInput);
+        card.append(wrap, meta, actions);
+        grid.appendChild(card);
+
+        drawPoster(id);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLang = btn.dataset.lang;
+        buildUI();
+      });
+    });
+
+    document.getElementById("downloadAllBtn").addEventListener("click", () => {
+      ORDER.forEach((id, i) => {
+        setTimeout(() => downloadPoster(id), i * 320);
+      });
+    });
+
+    buildUI();
+  </script>
+</body>
+</html>
