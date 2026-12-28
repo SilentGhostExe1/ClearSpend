@@ -40,8 +40,14 @@ jobs:
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
           DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+          APPCHECK_DEBUG_TOKEN: ${{ secrets.APPCHECK_DEBUG_TOKEN }}
         run: |
           [ -f .env ] || touch .env
+          if [ -n "$APPCHECK_DEBUG_TOKEN" ]; then
+            echo "APPCHECK_TOKEN_CONFIGURED=oui" >> "$GITHUB_ENV"
+          else
+            echo "APPCHECK_TOKEN_CONFIGURED=non" >> "$GITHUB_ENV"
+          fi
           if [ -n "$GOOGLE_SERVICES_JSON" ]; then
             printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
           fi
@@ -92,6 +98,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build Debug APK
+        env:
+          APPCHECK_DEBUG_TOKEN: ${{ secrets.APPCHECK_DEBUG_TOKEN }}
         run: |
           set -o pipefail
           chmod +x ./gradlew
@@ -135,7 +143,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v1.0.${{ github.run_number }}"
-          NOTES=$(printf "Application Android ClearSpend prête à installer.\n\n**Empreinte SHA-1 (Firebase) :** \`%s\`\n**Empreinte SHA-256 (Firebase) :** \`%s\`\n**Clé :** \`%s\`" "$SIGN_SHA1" "$SIGN_SHA256" "$KEYSTORE_SOURCE")
+          NOTES=$(printf "Application Android ClearSpend prête à installer.\n\n**Empreinte SHA-1 (Firebase) :** \`%s\`\n**Empreinte SHA-256 (Firebase) :** \`%s\`\n**Clé :** \`%s\`\n**Jeton App Check IA :** \`%s\`" "$SIGN_SHA1" "$SIGN_SHA256" "$KEYSTORE_SOURCE" "$APPCHECK_TOKEN_CONFIGURED")
           gh release create "$TAG" ClearSpend-android.apk \
             --title "ClearSpend $TAG" \
             --notes "$NOTES" \
