@@ -190,23 +190,41 @@ fun AddTransactionSheet(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    val exCoffeeAmt = Formatters.formatMoney(6.80, currency, language)
+                    val exBonusAmt = Formatters.formatCompactMoney(450.0, currency, language)
+                    val exGroceryAmt = Formatters.formatMoney(64.50, currency, language)
+                    val example1 = when (language) {
+                        "en" -> "Coffee and pastry $exCoffeeAmt"
+                        "es" -> "Café y tostada $exCoffeeAmt"
+                        else -> "Café et croissant $exCoffeeAmt"
+                    }
+                    val example2 = when (language) {
+                        "en" -> "Freelance bonus $exBonusAmt"
+                        "es" -> "Bonus freelance $exBonusAmt"
+                        else -> "Prime projet $exBonusAmt"
+                    }
+                    val smartHint = when (language) {
+                        "en" -> "e.g., Groceries $exGroceryAmt today"
+                        "es" -> "Ej.: Supermercado $exGroceryAmt hoy"
+                        else -> "Ex : Courses bio $exGroceryAmt aujourd'hui"
+                    }
                     Row(
                         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         AssistChip(
-                            onClick = { smartText = strings.smartTextExample1 },
-                            label = { Text(strings.smartTextExample1) }
+                            onClick = { smartText = example1 },
+                            label = { Text(example1) }
                         )
                         AssistChip(
-                            onClick = { smartText = strings.smartTextExample2 },
-                            label = { Text(strings.smartTextExample2) }
+                            onClick = { smartText = example2 },
+                            label = { Text(example2) }
                         )
                     }
                     OutlinedTextField(
                         value = smartText,
                         onValueChange = { smartText = it },
-                        placeholder = { Text(strings.smartTextHint) },
+                        placeholder = { Text(smartHint) },
                         minLines = 2,
                         shape = RoundedCornerShape(16.dp),
                         modifier = Modifier.fillMaxWidth().testTag("smart_text_input")

@@ -319,10 +319,20 @@ fun InsightsScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
+                            val sampleSave = Formatters.formatCompactMoney(
+                                150.0,
+                                state.preferences.currency,
+                                state.preferences.language
+                            )
+                            val dynamicCoachHint = when (state.preferences.language) {
+                                "en" -> "e.g., How can I save $sampleSave?"
+                                "es" -> "Ej.: ¿Cómo ahorro $sampleSave?"
+                                else -> "Ex : Comment économiser $sampleSave ?"
+                            }
                             OutlinedTextField(
                                 value = coachInput,
                                 onValueChange = { coachInput = it },
-                                placeholder = { Text(strings.coachInputHint) },
+                                placeholder = { Text(dynamicCoachHint) },
                                 singleLine = true,
                                 shape = RoundedCornerShape(16.dp),
                                 modifier = Modifier.weight(1f).testTag("coach_input")

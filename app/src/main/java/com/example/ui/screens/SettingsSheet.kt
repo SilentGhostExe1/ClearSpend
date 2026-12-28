@@ -345,6 +345,7 @@ fun SettingsSheet(
         HelpPageSheet(
             page = page,
             language = preferences.language,
+            currency = preferences.currency,
             onBack = { openHelpPage = null }
         )
     }

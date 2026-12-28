@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.ui.components.CleanCard
 import com.example.ui.i18n.LocalAppStrings
+import com.example.ui.model.Formatters
 import com.example.ui.theme.LocalSemanticColors
 
 enum class HelpPage {
@@ -66,6 +67,7 @@ private data class HelpItem(
 fun HelpPageSheet(
     page: HelpPage,
     language: String,
+    currency: String = "EUR",
     onBack: () -> Unit
 ) {
     val strings = LocalAppStrings.current
@@ -76,7 +78,7 @@ fun HelpPageSheet(
         HelpPage.QUICK_START -> Triple(
             strings.helpPage1Title,
             strings.helpPage1Subtitle,
-            quickStartItems(language)
+            quickStartItems(language, currency)
         )
         HelpPage.BUDGET_AI_TIPS -> Triple(
             strings.helpPage2Title,
@@ -203,73 +205,76 @@ fun HelpPageSheet(
     }
 }
 
-private fun quickStartItems(language: String): List<HelpItem> = when (language) {
-    "fr" -> listOf(
-        HelpItem(
-            Icons.Rounded.Speed,
-            "1. Lire le « Reste à vivre »",
-            "Sur l'onglet Accueil, votre solde disponible correspond à vos revenus moins vos dépenses et votre épargne. La jauge circulaire indique le rythme de consommation du mois."
-        ),
-        HelpItem(
-            Icons.Rounded.ReceiptLong,
-            "2. Ajouter une opération en 3 modes",
-            "Appuyez sur le bouton + pour saisir via le formulaire rapide, une phrase naturelle (ex. « Café 4,50 € ») ou en sélectionnant une photo de ticket."
-        ),
-        HelpItem(
-            Icons.Rounded.PieChart,
-            "3. Suivre vos plafonds par catégorie",
-            "Dans Budget, touchez l'icône crayon pour adapter le plafond mensuel de chaque catégorie. Les barres passent à l'ambre à 80 % puis au corail en cas de dépassement."
-        ),
-        HelpItem(
-            Icons.Rounded.CurrencyExchange,
-            "4. Changer de langue et de devise",
-            "Ouvrez les Réglages pour basculer instantanément entre Français, English et Español, et choisir parmi plus de 150 devises mondiales avec recherche."
+private fun quickStartItems(language: String, currency: String): List<HelpItem> {
+    val sampleCoffee = Formatters.formatMoney(4.50, currency, language)
+    return when (language) {
+        "fr" -> listOf(
+            HelpItem(
+                Icons.Rounded.Speed,
+                "1. Lire le « Reste à vivre »",
+                "Sur l'onglet Accueil, votre solde disponible correspond à vos revenus moins vos dépenses et votre épargne. La jauge circulaire indique le rythme de consommation du mois."
+            ),
+            HelpItem(
+                Icons.Rounded.ReceiptLong,
+                "2. Ajouter une opération en 3 modes",
+                "Appuyez sur le bouton + pour saisir via le formulaire rapide, une phrase naturelle (ex. « Café $sampleCoffee ») ou en sélectionnant une photo de ticket."
+            ),
+            HelpItem(
+                Icons.Rounded.PieChart,
+                "3. Suivre vos plafonds par catégorie",
+                "Dans Budget, touchez l'icône crayon pour adapter le plafond mensuel de chaque catégorie. Les barres passent à l'ambre à 80 % puis au corail en cas de dépassement."
+            ),
+            HelpItem(
+                Icons.Rounded.CurrencyExchange,
+                "4. Changer de langue et de devise",
+                "Ouvrez les Réglages pour basculer instantanément entre Français, English et Español, et choisir parmi plus de 150 devises mondiales avec recherche."
+            )
         )
-    )
-    "es" -> listOf(
-        HelpItem(
-            Icons.Rounded.Speed,
-            "1. Entender tu saldo disponible",
-            "En Inicio, el disponible equivale a tus ingresos menos gastos y ahorro. El arco circular muestra el ritmo de consumo del mes."
-        ),
-        HelpItem(
-            Icons.Rounded.ReceiptLong,
-            "2. Registrar movimientos de 3 formas",
-            "Pulsa el botón + para añadir mediante formulario rápido, una frase natural (ej. « Café 4,50 € ») o eligiendo la foto de un recibo."
-        ),
-        HelpItem(
-            Icons.Rounded.PieChart,
-            "3. Ajustar límites por categoría",
-            "En Presupuesto, toca el lápiz para modificar el límite mensual de cada categoría. La barra cambia a ámbar al 80% y a rojo si se supera."
-        ),
-        HelpItem(
-            Icons.Rounded.CurrencyExchange,
-            "4. Cambiar idioma y moneda",
-            "Abre Ajustes para alternar al instante entre Français, English y Español, y elegir entre más de 150 monedas mundiales con buscador."
+        "es" -> listOf(
+            HelpItem(
+                Icons.Rounded.Speed,
+                "1. Entender tu saldo disponible",
+                "En Inicio, el disponible equivale a tus ingresos menos gastos y ahorro. El arco circular muestra el ritmo de consumo del mes."
+            ),
+            HelpItem(
+                Icons.Rounded.ReceiptLong,
+                "2. Registrar movimientos de 3 formas",
+                "Pulsa el botón + para añadir mediante formulario rápido, una frase natural (ej. « Café $sampleCoffee ») o eligiendo la foto de un recibo."
+            ),
+            HelpItem(
+                Icons.Rounded.PieChart,
+                "3. Ajustar límites por categoría",
+                "En Presupuesto, toca el lápiz para modificar el límite mensual de cada categoría. La barra cambia a ámbar al 80% y a rojo si se supera."
+            ),
+            HelpItem(
+                Icons.Rounded.CurrencyExchange,
+                "4. Cambiar idioma y moneda",
+                "Abre Ajustes para alternar al instante entre Français, English y Español, y elegir entre más de 150 monedas mundiales con buscador."
+            )
         )
-    )
-    else -> listOf(
-        HelpItem(
-            Icons.Rounded.Speed,
-            "1. Read your Safe-to-Spend",
-            "On Home, your available buffer equals income minus spending and savings. The circular gauge shows how quickly you are pacing through the month."
-        ),
-        HelpItem(
-            Icons.Rounded.ReceiptLong,
-            "2. Log entries in 3 ways",
-            "Tap + to add via the quick form, natural language text (e.g., \"Coffee $4.50\"), or by selecting a receipt photo."
-        ),
-        HelpItem(
-            Icons.Rounded.PieChart,
-            "3. Tune category monthly caps",
-            "Inside Budget, tap the pencil icon to adjust any category limit. Progress bars turn amber at 80% and coral if exceeded."
-        ),
-        HelpItem(
-            Icons.Rounded.CurrencyExchange,
-            "4. Switch language & currency",
-            "Open Settings to swap instantly between Français, English, and Español, and pick from 150+ searchable world currencies."
+        else -> listOf(
+            HelpItem(
+                Icons.Rounded.Speed,
+                "1. Read your Safe-to-Spend",
+                "On Home, your available buffer equals income minus spending and savings. The circular gauge shows how quickly you are pacing through the month."
+            ),
+            HelpItem(
+                Icons.Rounded.ReceiptLong,
+                "2. Log entries in 3 ways",
+                "Tap + to add via the quick form, natural language text (e.g., \"Coffee $sampleCoffee\"), or by selecting a receipt photo."
+            ),
+            HelpItem(
+                Icons.Rounded.PieChart,
+                "3. Tune category monthly caps",
+                "Inside Budget, tap the pencil icon to adjust any category limit. Progress bars turn amber at 80% and coral if exceeded."
+            ),
+            HelpItem(
+                Icons.Rounded.CurrencyExchange,
+                "4. Switch language & currency",
+                "Open Settings to swap instantly between Français, English, and Español, and pick from 150+ searchable world currencies."
+            )
         )
-    )
+    }
 }
 
 private fun budgetTipsItems(language: String): List<HelpItem> = when (language) {

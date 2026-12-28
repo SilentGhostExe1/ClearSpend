@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearSpend — Guide & Documentation</title>
+  <meta name="description" content="Guide complet d'utilisation de ClearSpend en français, anglais et espagnol." />
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-soft: #edf3f0;
+      --text: #0d1f19;
+      --muted: #526860;
+      --primary: #077359;
+      --primary-dark: #055844;
+      --primary-soft: #ddf2eb;
+      --border: #dde6e2;
+      --shadow: 0 16px 40px rgba(7, 45, 34, 0.07);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 12% 6%, rgba(7, 115, 89, 0.09), transparent 38%),
+        radial-gradient(circle at 90% 10%, rgba(20, 184, 166, 0.09), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(246, 248, 247, 0.88);
+      border-bottom: 1px solid rgba(221, 230, 226, 0.8);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #0b8a6b, #055a45);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(7, 115, 89, 0.25);
+    }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .back-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 8px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--primary); color: #fff; }
+    .hero { padding: 48px 0 28px; text-align: center; }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 26px 0 34px;
+    }
+    .toc a {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+    .toc a:hover { border-color: var(--primary); color: var(--primary-dark); }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    section h2 {
+      font-size: 1.28rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      display: inline-grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .subcard {
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .subcard h3 { font-size: 0.98rem; margin-bottom: 6px; color: var(--text); }
+    .subcard p { font-size: 0.9rem; color: var(--muted); }
+    ul.clean { list-style: none; display: grid; gap: 10px; margin-top: 8px; }
+    ul.clean li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    ul.clean li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    ul.clean li strong { color: var(--text); }
+    .faq-item { padding: 14px 0; border-top: 1px solid var(--border); }
+    .faq-item:first-of-type { border-top: none; padding-top: 4px; }
+    .faq-item h3 { font-size: 0.98rem; margin-bottom: 4px; }
+    .faq-item p { font-size: 0.92rem; color: var(--muted); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 28px 0 44px;
+    }
+    footer a { color: var(--primary-dark); font-weight: 700; text-decoration: none; }
+    @media (max-width: 560px) {
+      section { padding: 20px 18px; }
+      .nav { height: auto; padding: 12px 0; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">C</span>
+        <span>ClearSpend</span>
+      </a>
+      <div class="nav-right">
+        <a class="back-link" href="index.html" id="backHome">← Accueil</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="fr" type="button">FR</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="es" type="button">ES</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="docRoot"></main>
+
+  <footer>
+    <span id="footerText">ClearSpend ©2026 — Guide utilisateur officiel</span> ·
+    <a href="index.html" id="footerLink">Télécharger l'app</a>
+  </footer>
+
+  <script>
+    const DOCS = {
+      fr: {
+        backHome: "← Accueil",
+        footerText: "ClearSpend ©2026 — Guide utilisateur officiel",
+        footerLink: "Télécharger l'app",
+        badge: "DOCUMENTATION OFFICIELLE",
+        title: "Tout comprendre sur ClearSpend",
+        lead: "Un guide simple et complet pour suivre votre reste à vivre, maîtriser vos catégories, utiliser le Coach IA et garder vos données en sécurité.",
+        toc: [
+          ["#tabs", "Les 4 onglets"],
+          ["#add", "Ajouter une dépense"],
+          ["#budget", "Budgets & objectifs"],
+          ["#ai", "Coach IA"],
+          ["#settings", "Langues & devises"],
+          ["#security", "Sécurité & mises à jour"],
+          ["#faq", "FAQ"]
+        ],
+        sections: [
+          {
+            id: "tabs", icon: "⊞", title: "Les 4 onglets principaux",
+            cards: [
+              ["Accueil", "Affiche votre reste à vivre du mois (et par jour), vos 3 chiffres clés (Revenus, Dépensé, Épargné), la répartition par catégorie et vos dernières opérations."],
+              ["Budget", "Permet de définir un plafond mensuel pour chaque catégorie, suivre vos dépenses récurrentes et alimenter vos objectifs d'épargne."],
+              ["Insights (Coach IA)", "Analyse vos chiffres du mois pour repérer des pistes d'économies et répond en direct à toutes vos questions budget."],
+              ["Opérations", "Regroupe l'historique complet de vos dépenses et revenus avec recherche, filtres, modification et suppression rapide."]
+            ]
+          },
+          {
+            id: "add", icon: "+", title: "Ajouter une dépense ou un revenu (3 modes)",
+            bullets: [
+              "<strong>Mode Rapide :</strong> appuyez sur le bouton vert <strong>+</strong>, choisissez Dépense ou Revenu, saisissez le titre, le montant, la catégorie et la date, puis validez avec <strong>Enregistrer</strong>.",
+              "<strong>Mode Phrase IA :</strong> écrivez simplement une phrase naturelle dans votre devise (ex. « Café et croissant » suivi du montant). L'IA remplit automatiquement la fiche pour vous.",
+              "<strong>Mode Reçu :</strong> choisissez la photo d'un ticket depuis votre galerie. L'IA extrait le montant, le commerçant et la catégorie avant votre validation.",
+              "<strong>Dépenses récurrentes :</strong> cochez l'option récurrente pour les loyers, factures ou abonnements qui reviennent chaque mois.",
+              "<strong>Modifier ou supprimer :</strong> appuyez sur n'importe quelle ligne dans Accueil ou Opérations pour corriger ou supprimer l'entrée."
+            ]
+          },
+          {
+            id: "budget", icon: "◫", title: "Comprendre les budgets et objectifs",
+            bullets: [
+              "<strong>Reste à vivre :</strong> calculé automatiquement selon vos revenus moins vos dépenses enregistrées et votre épargne.",
+              "<strong>Barres de couleur :</strong> vert tant que vous êtes dans les clous, ambre à partir de 80 % du plafond, et corail en cas de dépassement.",
+              "<strong>Modifier un plafond :</strong> dans l'onglet Budget, appuyez sur l'icône crayon d'une catégorie pour ajuster sa limite mensuelle.",
+              "<strong>Objectifs d'épargne :</strong> créez un projet (fonds de secours, voyage, achat) et ajoutez vos versements au fil du mois."
+            ]
+          },
+          {
+            id: "ai", icon: "✦", title: "Bien utiliser le Coach IA",
+            bullets: [
+              "<strong>Bilan du mois :</strong> appuyez sur l'icône d'actualisation en haut à droite de l'onglet Insights pour lancer une analyse de vos dépenses et abonnements.",
+              "<strong>Questions directes :</strong> posez vos questions dans la zone de discussion — le coach connaît vos montants dans votre devise exacte (DOP, EUR, USD, XOF…).",
+              "<strong>Exemples adaptés :</strong> toutes les suggestions et exemples de montants s'adaptent automatiquement à votre devise sélectionnée."
+            ]
+          },
+          {
+            id: "settings", icon: "⚙", title: "Langues, devises et apparence",
+            bullets: [
+              "<strong>3 langues intégrées :</strong> basculez instantanément entre Français, English et Español dans les Paramètres (roue en haut de l'Accueil).",
+              "<strong>226 devises mondiales :</strong> utilisez la recherche par code ou nom (DOP, EUR, USD, HTG, XOF, CAD, GBP…) pour tout afficher dans votre monnaie.",
+              "<strong>Thème clair / sombre :</strong> choisissez Clair, Sombre ou Automatique selon le réglage de votre téléphone.",
+              "<strong>Version installée :</strong> visible tout en bas des Paramètres, juste sous la mention ClearSpend ©2026."
+            ]
+          },
+          {
+            id: "security", icon: "🔒", title: "Sauvegarde, confidentialité et mises à jour",
+            bullets: [
+              "<strong>Synchronisation Google :</strong> vos données sont enregistrées de manière privée et liées uniquement à votre compte Google via Cloud Firestore.",
+              "<strong>Mises à jour automatiques :</strong> lorsqu'une nouvelle version sort, ClearSpend affiche une alerte à l'ouverture avec un bouton Télécharger.",
+              "<strong>Aucune perte de données :</strong> même si vous changez de téléphone, il suffit de vous reconnecter avec le même compte Google pour tout retrouver.",
+              "<strong>Aide intégrée :</strong> 3 pages d'aide dédiées restent disponibles hors ligne dans les Paramètres."
+            ]
+          }
+        ],
+        faqTitle: "Questions fréquentes",
+        faq: [
+          ["Comment changer ma devise en DOP, USD ou EUR ?", "Ouvrez les Paramètres (roue en haut de l'Accueil), appuyez sur Devise principale, recherchez votre code (ex. DOP) puis sélectionnez-la. Tous les montants et exemples s'adaptent aussitôt."],
+          ["Mes données sont-elles visibles par d'autres utilisateurs ?", "Non. Chaque compte Google dispose d'un espace strictement privé : personne d'autre ne peut lire ou modifier vos dépenses."],
+          ["Que faire si je me trompe sur une dépense ?", "Ouvrez l'onglet Opérations, appuyez sur la ligne concernée, corrigez le montant ou appuyez sur l'icône corbeille pour la supprimer."],
+          ["Dois-je désinstaller l'app pour la mettre à jour ?", "Non pour toutes les versions installées avec la clé fixe : la nouvelle version s'installe directement par-dessus sans rien perdre."]
+        ]
+      },
+      en: {
+        backHome: "← Home",
+        footerText: "ClearSpend ©2026 — Official User Guide",
+        footerLink: "Download app",
+        badge: "OFFICIAL DOCUMENTATION",
+        title: "Everything about ClearSpend",
+        lead: "A simple, complete guide to tracking what is safe to spend, managing categories, using the AI Coach, and keeping your data private.",
+        toc: [
+          ["#tabs", "4 Tabs"],
+          ["#add", "Add expenses"],
+          ["#budget", "Budgets & goals"],
+          ["#ai", "AI Coach"],
+          ["#settings", "Languages & currencies"],
+          ["#security", "Security & updates"],
+          ["#faq", "FAQ"]
+        ],
+        sections: [
+          {
+            id: "tabs", icon: "⊞", title: "The 4 main tabs",
+            cards: [
+              ["Home", "Shows your safe-to-spend balance (monthly and daily), 3 key totals (Income, Spent, Saved), category breakdown, and recent activity."],
+              ["Budget", "Set monthly caps per category, track recurring bills, and contribute directly toward your savings goals."],
+              ["Insights (AI Coach)", "Reviews your monthly numbers to find savings opportunities and answers your budgeting questions live."],
+              ["Ledger", "Your complete searchable history of expenses and income with quick filtering, editing, and deletion."]
+            ]
+          },
+          {
+            id: "add", icon: "+", title: "Log an expense or income (3 ways)",
+            bullets: [
+              "<strong>Quick mode:</strong> tap the green <strong>+</strong> button, choose Expense or Income, fill in title, amount, category, and date, then tap <strong>Save</strong>.",
+              "<strong>Smart Text mode:</strong> type a natural sentence in your currency (e.g., coffee plus amount). AI fills out the entry for you.",
+              "<strong>Receipt mode:</strong> pick a receipt photo from your gallery. AI reads the merchant, total, and category for review before saving.",
+              "<strong>Recurring entries:</strong> toggle recurring for rent, utilities, or subscriptions that repeat each month.",
+              "<strong>Edit or delete:</strong> tap any row in Home or Ledger to adjust or remove it."
+            ]
+          },
+          {
+            id: "budget", icon: "◫", title: "Budgets & savings goals",
+            bullets: [
+              "<strong>Safe-to-Spend:</strong> automatically calculated from your income minus logged expenses and savings.",
+              "<strong>Color pacing bars:</strong> emerald when on track, amber at 80% of the limit, and coral if exceeded.",
+              "<strong>Edit any cap:</strong> inside Budget, tap the pencil icon on a category to update its monthly limit.",
+              "<strong>Savings goals:</strong> create targets (emergency fund, travel, purchase) and log contributions anytime."
+            ]
+          },
+          {
+            id: "ai", icon: "✦", title: "Getting the most from the AI Coach",
+            bullets: [
+              "<strong>Monthly review:</strong> tap the refresh button in Insights to run a check-in on your spending and recurring costs.",
+              "<strong>Direct Q&A:</strong> ask anything in the chat box — answers always use your exact active currency (DOP, EUR, USD, etc.).",
+              "<strong>Currency-aware examples:</strong> placeholder hints and smart-text chips adapt automatically to your chosen currency."
+            ]
+          },
+          {
+            id: "settings", icon: "⚙", title: "Languages, currencies & appearance",
+            bullets: [
+              "<strong>3 languages:</strong> switch instantaneously between Français, English, and Español in Settings (gear icon on Home).",
+              "<strong>226 world currencies:</strong> search by ISO code or name (USD, EUR, DOP, CAD, GBP, XOF…) to display everything in your currency.",
+              "<strong>Light / Dark theme:</strong> choose Light, Dark, or System appearance.",
+              "<strong>Installed version:</strong> displayed at the bottom of Settings below ClearSpend ©2026."
+            ]
+          },
+          {
+            id: "security", icon: "🔒", title: "Cloud sync, privacy & updates",
+            bullets: [
+              "<strong>Google sync:</strong> your records are stored privately and tied exclusively to your Google account via Cloud Firestore.",
+              "<strong>Automatic update alerts:</strong> whenever a new release is published, ClearSpend alerts you at launch with a one-tap Download button.",
+              "<strong>Never lose data:</strong> sign in with the same Google account on any new phone to restore everything.",
+              "<strong>Built-in Help:</strong> 3 concise help pages are always accessible inside Settings."
+            ]
+          }
+        ],
+        faqTitle: "Frequently asked questions",
+        faq: [
+          ["How do I switch my currency to DOP, USD, or EUR?", "Open Settings (gear icon on Home), tap Primary currency, search for your code (e.g., DOP), and select it. Every figure and example updates immediately."],
+          ["Can anyone else see my financial data?", "No. Every Google account has its own strictly isolated private space."],
+          ["How do I fix a mistaken entry?", "Open Ledger, tap the entry, edit the amount or details, or tap the trash icon to delete it."],
+          ["Do I need to uninstall to update?", "No, once running the permanently signed release, every future update installs cleanly right on top."]
+        ]
+      },
+      es: {
+        backHome: "← Inicio",
+        footerText: "ClearSpend ©2026 — Guía oficial de usuario",
+        footerLink: "Descargar app",
+        badge: "DOCUMENTACIÓN OFICIAL",
+        title: "Todo sobre ClearSpend",
+        lead: "Una guía clara y completa para controlar tu saldo disponible, organizar categorías, usar el Coach IA y proteger tus datos.",
+        toc: [
+          ["#tabs", "4 pestañas"],
+          ["#add", "Añadir gastos"],
+          ["#budget", "Presupuesto y metas"],
+          ["#ai", "Coach IA"],
+          ["#settings", "Idiomas y divisas"],
+          ["#security", "Seguridad y mejoras"],
+          ["#faq", "FAQ"]
+        ],
+        sections: [
+          {
+            id: "tabs", icon: "⊞", title: "Las 4 pestañas principales",
+            cards: [
+              ["Inicio", "Muestra tu saldo disponible del mes (y por día), tus 3 totales clave (Ingresos, Gastos, Ahorro), resumen por categoría y actividad reciente."],
+              ["Presupuesto", "Define límites mensuales por categoría, controla gastos recurrentes y aporta a tus metas de ahorro."],
+              ["Insights (Coach IA)", "Analiza tus números del mes para encontrar oportunidades de ahorro y responde tus dudas en vivo."],
+              ["Movimientos", "Historial completo de gastos e ingresos con búsqueda, filtros, edición y eliminación rápida."]
+            ]
+          },
+          {
+            id: "add", icon: "+", title: "Registrar un gasto o ingreso (3 formas)",
+            bullets: [
+              "<strong>Modo Rápido:</strong> pulsa el botón verde <strong>+</strong>, elige Gasto o Ingreso, completa título, importe, categoría y fecha, y pulsa <strong>Guardar</strong>.",
+              "<strong>Modo Texto IA:</strong> escribe una frase natural en tu moneda. La IA rellena automáticamente los campos.",
+              "<strong>Modo Recibo:</strong> elige la foto de un recibo de tu galería. La IA lee el comercio, total y categoría para que solo revises y guardes.",
+              "<strong>Gastos recurrentes:</strong> activa la opción para alquileres, facturas o suscripciones mensuales.",
+              "<strong>Editar o borrar:</strong> pulsa cualquier fila en Inicio o Movimientos para corregir o eliminarla."
+            ]
+          },
+          {
+            id: "budget", icon: "◫", title: "Presupuestos y metas de ahorro",
+            bullets: [
+              "<strong>Saldo disponible:</strong> calculado automáticamente con tus ingresos menos gastos y ahorro.",
+              "<strong>Barras de color:</strong> verde en buen ritmo, ámbar al 80 % y rojo si superas el límite.",
+              "<strong>Editar límites:</strong> en Presupuesto, pulsa el icono de lápiz en cualquier categoría.",
+              "<strong>Metas de ahorro:</strong> crea objetivos y registra aportaciones cuando quieras."
+            ]
+          },
+          {
+            id: "ai", icon: "✦", title: "Aprovecha el Coach IA",
+            bullets: [
+              "<strong>Análisis mensual:</strong> pulsa el botón de actualizar en Insights para revisar gastos y suscripciones.",
+              "<strong>Preguntas directas:</strong> consulta cualquier duda en el chat — el coach usa tu moneda activa exacta (DOP, USD, EUR…).",
+              "<strong>Ejemplos adaptados:</strong> todos los ejemplos de importes se muestran automáticamente en tu moneda."
+            ]
+          },
+          {
+            id: "settings", icon: "⚙", title: "Idiomas, divisas y apariencia",
+            bullets: [
+              "<strong>3 idiomas:</strong> cambia al instante entre Français, English y Español en Ajustes.",
+              "<strong>226 divisas mundiales:</strong> busca por código o nombre (DOP, USD, EUR, MXN, COP…) y todo se actualiza de inmediato.",
+              "<strong>Tema claro / oscuro:</strong> elige Claro, Oscuro o Automático.",
+              "<strong>Versión instalada:</strong> visible al final de Ajustes bajo ClearSpend ©2026."
+            ]
+          },
+          {
+            id: "security", icon: "🔒", title: "Copia en la nube, privacidad y actualizaciones",
+            bullets: [
+              "<strong>Sincronización Google:</strong> tus datos se guardan de forma privada y vinculada solo a tu cuenta de Google.",
+              "<strong>Alertas de actualización:</strong> cada nueva versión aparece automáticamente al abrir la app con botón Descargar.",
+              "<strong>Sin pérdida de datos:</strong> si cambias de teléfono, inicia sesión con la misma cuenta y recuperarás todo.",
+              "<strong>Ayuda integrada:</strong> 3 páginas de ayuda siempre disponibles dentro de Ajustes."
+            ]
+          }
+        ],
+        faqTitle: "Preguntas frecuentes",
+        faq: [
+          ["¿Cómo cambio la moneda a DOP, USD o EUR?", "Abre Ajustes (icono de engranaje en Inicio), pulsa Moneda principal, busca tu código (ej. DOP) y selecciónala."],
+          ["¿Otra persona puede ver mis gastos?", "No. Cada cuenta de Google tiene su propio espacio completamente privado."],
+          ["¿Cómo corrijo un movimiento equivocado?", "Abre Movimientos, pulsa la fila, edita el importe o pulsa la papelera para eliminarlo."],
+          ["¿Tengo que desinstalar para actualizar?", "No en las versiones con clave fija: cada actualización se instala directamente encima."]
+        ]
+      }
+    };
+
+    function render(lang) {
+      const d = DOCS[lang] || DOCS.fr;
+      document.documentElement.lang = lang;
+      document.getElementById("backHome").textContent = d.backHome;
+      document.getElementById("footerText").textContent = d.footerText;
+      document.getElementById("footerLink").textContent = d.footerLink;
+
+      const tocHtml = d.toc.map(([href, lbl]) => `<a href="${href}">${lbl}</a>`).join("");
+      const secHtml = d.sections.map((s) => {
+        let body = "";
+        if (s.cards) {
+          body = `<div class="grid">${s.cards.map(([h, p]) => `<div class="subcard"><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>`;
+        }
+        if (s.bullets) {
+          body += `<ul class="clean">${s.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>`;
+        }
+        return `<section id="${s.id}"><h2><span class="icon-pill">${s.icon}</span>${s.title}</h2>${body}</section>`;
+      }).join("");
+
+      const faqHtml = `<section id="faq"><h2><span class="icon-pill">?</span>${d.faqTitle}</h2>${d.faq.map(([q, a]) => `<div class="faq-item"><h3>${q}</h3><p>${a}</p></div>`).join("")}</section>`;
+
+      document.getElementById("docRoot").innerHTML = `
+        <div class="hero">
+          <span class="badge">${d.badge}</span>
+          <h1>${d.title}</h1>
+          <p>${d.lead}</p>
+          <nav class="toc" aria-label="Sections">${tocHtml}</nav>
+        </div>
+        ${secHtml}
+        ${faqHtml}
+      `;
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        render(btn.dataset.lang);
+      });
+    });
+
+    render("fr");
+  </script>
+</body>
+</html>
