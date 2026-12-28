@@ -16,8 +16,10 @@ android {
     applicationId = "com.aistudio.clairbudget.qxmrvk"
     minSdk = 24
     targetSdk = 37
-    versionCode = 1
-    versionName = "1.0"
+    val ciVersionCode = (System.getenv("CI_VERSION_CODE") ?: "").toIntOrNull()
+    val ciVersionName = (System.getenv("CI_VERSION_NAME") ?: "").trim()
+    versionCode = if (ciVersionCode != null && ciVersionCode > 0) ciVersionCode else 1
+    versionName = if (ciVersionName.isNotEmpty()) ciVersionName else "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     buildConfigField("String", "CI_APPCHECK_DEBUG_TOKEN", "\"\"")

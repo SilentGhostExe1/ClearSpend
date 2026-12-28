@@ -1,5 +1,7 @@
 package com.example
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -66,10 +68,13 @@ import com.example.firebase.AppAnalytics
 import com.example.firebase.configureAppCheck
 import com.example.ui.auth.attemptAutoSignIn
 import com.example.ui.auth.signOut
+import com.example.ui.components.UpdateAvailableDialog
 import com.example.ui.i18n.EnStrings
 import com.example.ui.i18n.EsStrings
 import com.example.ui.i18n.FrStrings
 import com.example.ui.i18n.LocalAppStrings
+import com.example.update.AppUpdateChecker
+import com.example.update.AppUpdateInfo
 import com.example.ui.screens.AddTransactionSheet
 import com.example.ui.screens.AuthScreen
 import com.example.ui.screens.BudgetScreen
@@ -171,7 +176,13 @@ private fun ClearSpendRoot(
         else -> FrStrings
     }
 
+    var availableUpdate by remember { mutableStateOf<AppUpdateInfo?>(null) }
+    LaunchedEffect(Unit) {
+        availableUpdate = AppUpdateChecker.checkForUpdate()
+    }
+
     val user = currentUser
+    Box(modifier = Modifier.fillMaxSize()) {
     if (user == null) {
         ClairBudgetTheme(themeMode = localPrefs.themeMode) {
             CompositionLocalProvider(LocalAppStrings provides strings) {
@@ -222,6 +233,26 @@ private fun ClearSpendRoot(
                 }
             )
         }
+    }
+
+    availableUpdate?.let { update ->
+        ClairBudgetTheme(themeMode = localPrefs.themeMode) {
+            UpdateAvailableDialog(
+                update = update,
+                language = localPrefs.language,
+                onDownload = {
+                    availableUpdate = null
+                    runCatching {
+                        val openIntent = Intent(Intent.ACTION_VIEW, Uri.parse(update.downloadUrl)).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        context.startActivity(openIntent)
+                    }
+                },
+                onDismiss = { availableUpdate = null }
+            )
+        }
+    }
     }
 }
 

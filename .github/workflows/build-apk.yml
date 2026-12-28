@@ -100,6 +100,8 @@ jobs:
       - name: Build Debug APK
         env:
           APPCHECK_DEBUG_TOKEN: ${{ secrets.APPCHECK_DEBUG_TOKEN }}
+          CI_VERSION_CODE: ${{ github.run_number }}
+          CI_VERSION_NAME: 1.0.${{ github.run_number }}
         run: |
           set -o pipefail
           chmod +x ./gradlew
