@@ -62,6 +62,7 @@ import com.example.data.ai.FirebaseAiRepository
 import com.example.data.local.UserPreferencesRepository
 import com.example.data.remote.FirestoreFinanceRepository
 import com.example.data.remote.FsTransaction
+import com.example.firebase.AppAnalytics
 import com.example.firebase.configureAppCheck
 import com.example.ui.auth.attemptAutoSignIn
 import com.example.ui.auth.signOut
@@ -245,6 +246,12 @@ fun ClairBudgetApp(
     LaunchedEffect(Unit) {
         viewModel.snackbarEvents.collect { message ->
             snackbarHostState.showSnackbar(message)
+        }
+    }
+
+    LaunchedEffect(state.isReady, state.preferences.onboardingDone, state.currentTab) {
+        if (state.isReady && state.preferences.onboardingDone) {
+            AppAnalytics.logScreenView(context, state.currentTab.name.lowercase())
         }
     }
 
