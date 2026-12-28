@@ -52,15 +52,17 @@ jobs:
             printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
           fi
           rm -f debug.keystore
-          KEYSTORE_SOURCE="generated-new"
+          KEYSTORE_SOURCE="generated-new (secret absent)"
           if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
-            if printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d '\n\r ' | base64 -d > debug.keystore 2>/dev/null; then
+            if printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d '\n\r \t' | base64 -d > debug.keystore 2>/dev/null; then
               if keytool -list -keystore debug.keystore -storepass android >/dev/null 2>&1; then
                 KEYSTORE_SOURCE="secret-DEBUG_KEYSTORE_BASE64"
               else
+                KEYSTORE_SOURCE="generated-new (mot de passe keystore invalide)"
                 rm -f debug.keystore
               fi
             else
+              KEYSTORE_SOURCE="generated-new (base64 invalide ou tronqué)"
               rm -f debug.keystore
             fi
           fi
