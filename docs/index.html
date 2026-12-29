@@ -560,7 +560,14 @@
   </main>
 
   <footer>
-    <div class="container" id="copyright"></div>
+    <div class="container" style="display:flex;flex-direction:column;gap:6px;align-items:center;">
+      <div id="copyright"></div>
+      <div style="font-size:0.86rem;">
+        <a href="guide.html" id="footerGuideLink" style="color:var(--primary-dark);text-decoration:none;font-weight:700;">Guide</a>
+        ·
+        <a href="mailto:support.clearspend@gmail.com" style="color:var(--primary-dark);text-decoration:none;font-weight:600;">support.clearspend@gmail.com</a>
+      </div>
+    </div>
   </footer>
 
   <script>
@@ -572,7 +579,8 @@
       fr: {
         tagline: "FINANCE PROACTIVE",
         heroTitle: "Votre budget, enfin lisible et serein.",
-        heroSub: "Suivez votre reste à vivre en temps réel, scannez vos reçus et recevez des recommandations claires dans plus de 150 devises.",
+        guideLabel: "Guide",
+        heroSub: "Suivez votre reste à vivre en temps réel, scannez vos reçus et recevez des recommandations claires dans 226 devises.",
         downloadLabel: "Télécharger l'APK (Android)",
         howToBtn: "Comment installer",
         downloadNoteConfigured: "Téléchargement gratuit et direct via GitHub Releases.",
@@ -583,7 +591,7 @@
         feat1Body: "Visualisez immédiatement votre marge disponible du mois et votre rythme par jour.",
         feat2Title: "Analyses & reçus IA",
         feat2Body: "Photographiez un ticket ou posez une question pour obtenir des pistes d'économies concrètes.",
-        feat3Title: "3 langues & 150+ devises",
+        feat3Title: "3 langues & 226 devises",
         feat3Body: "Disponible en français, anglais et espagnol avec synchronisation privée sur votre compte.",
         installHeading: "Installer ClearSpend sur Android",
         installSub: "Installation gratuite et directe en moins d'une minute.",
@@ -604,7 +612,8 @@
       en: {
         tagline: "PROACTIVE FINANCE",
         heroTitle: "Your budget, clear and calm.",
-        heroSub: "Track your safe-to-spend balance in real time, scan receipts, and receive practical guidance across 150+ currencies.",
+        guideLabel: "Guide",
+        heroSub: "Track your safe-to-spend balance in real time, scan receipts, and receive practical guidance across 226 currencies.",
         downloadLabel: "Download APK (Android)",
         howToBtn: "How to install",
         downloadNoteConfigured: "Free direct download powered by GitHub Releases.",
@@ -615,7 +624,7 @@
         feat1Body: "See your remaining monthly buffer and daily spending pace at a single glance.",
         feat2Title: "AI insights & receipt scan",
         feat2Body: "Snap a receipt photo or ask a question to uncover clear saving opportunities.",
-        feat3Title: "3 languages & 150+ currencies",
+        feat3Title: "3 languages & 226 currencies",
         feat3Body: "Available in English, French, and Spanish with private sync tied to your account.",
         installHeading: "Install ClearSpend on Android",
         installSub: "Free direct installation in under a minute.",
@@ -636,7 +645,8 @@
       es: {
         tagline: "FINANZAS PROACTIVAS",
         heroTitle: "Tu presupuesto, claro y tranquilo.",
-        heroSub: "Controla tu saldo disponible en tiempo real, escanea recibos y recibe recomendaciones claras en más de 150 monedas.",
+        guideLabel: "Guía",
+        heroSub: "Controla tu saldo disponible en tiempo real, escanea recibos y recibe recomendaciones claras en 226 monedas.",
         downloadLabel: "Descargar APK (Android)",
         howToBtn: "Cómo instalar",
         downloadNoteConfigured: "Descarga directa y gratuita desde GitHub Releases.",
@@ -647,7 +657,7 @@
         feat1Body: "Consulta al instante tu margen del mes y tu ritmo de gasto diario.",
         feat2Title: "Análisis y recibos con IA",
         feat2Body: "Haz una foto a tu ticket o pregunta al coach para descubrir oportunidades de ahorro.",
-        feat3Title: "3 idiomas y 150+ monedas",
+        feat3Title: "3 idiomas y 226 monedas",
         feat3Body: "Disponible en español, francés e inglés con sincronización privada en tu cuenta.",
         installHeading: "Instalar ClearSpend en Android",
         installSub: "Instalación directa y gratuita en menos de un minuto.",
@@ -734,6 +744,8 @@
         "installHeading", "installSub", "step1Title", "step1Body",
         "step2Title", "step2Body", "step3Title", "step3Body", "copyright"
       ].forEach((key) => setText(key, c[key]));
+      setText("guideNavLink", c.guideLabel);
+      setText("footerGuideLink", c.guideLabel);
 
       const releaseUrl = resolveReleaseUrl();
       const downloadBtn = document.getElementById("downloadBtn");

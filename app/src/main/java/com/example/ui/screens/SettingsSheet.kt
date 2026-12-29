@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import com.example.BuildConfig
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,8 +23,10 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.RocketLaunch
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -45,6 +49,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -72,14 +77,18 @@ fun SettingsSheet(
     onSignOut: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val context = LocalContext.current
     val strings = LocalAppStrings.current
     val semantics = LocalSemanticColors.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var incomeText by remember(preferences.monthlyIncome) {
-        mutableStateOf(preferences.monthlyIncome.toInt().toString())
+        val inc = preferences.monthlyIncome
+        mutableStateOf(if (inc % 1.0 == 0.0) inc.toLong().toString() else inc.toString())
     }
     var showCurrencyPicker by remember { mutableStateOf(false) }
     var openHelpPage by remember { mutableStateOf<HelpPage?>(null) }
+    var showResetConfirm by remember { mutableStateOf(false) }
+    var showClearConfirm by remember { mutableStateOf(false) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -259,6 +268,30 @@ fun SettingsSheet(
                             testTag = "help_row_faq",
                             onClick = { openHelpPage = HelpPage.FAQ_PRIVACY }
                         )
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = semantics.cardBorder.copy(alpha = 0.7f)
+                        )
+                        val contactTitle = when (preferences.language) {
+                            "en" -> "Contact & Support"
+                            "es" -> "Contacto y soporte"
+                            else -> "Contact & Support"
+                        }
+                        HelpLinkRow(
+                            icon = Icons.Rounded.Email,
+                            title = contactTitle,
+                            subtitle = "support.clearspend@gmail.com",
+                            testTag = "settings_contact_support",
+                            onClick = {
+                                runCatching {
+                                    val mailIntent = Intent(Intent.ACTION_SENDTO).apply {
+                                        data = Uri.parse("mailto:support.clearspend@gmail.com")
+                                        putExtra(Intent.EXTRA_SUBJECT, "ClearSpend v${BuildConfig.VERSION_NAME}")
+                                    }
+                                    context.startActivity(mailIntent)
+                                }
+                            }
+                        )
                     }
                 }
             }
@@ -287,20 +320,14 @@ fun SettingsSheet(
             }
 
             OutlinedButton(
-                onClick = {
-                    onResetDemo()
-                    onDismiss()
-                },
+                onClick = { showResetConfirm = true },
                 shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth().height(48.dp)
+                modifier = Modifier.fillMaxWidth().height(48.dp).testTag("settings_reset_button")
             ) { Text(strings.settingsResetDemo) }
 
             TextButton(
-                onClick = {
-                    onClearTransactions()
-                    onDismiss()
-                },
-                modifier = Modifier.fillMaxWidth()
+                onClick = { showClearConfirm = true },
+                modifier = Modifier.fillMaxWidth().testTag("settings_clear_button")
             ) {
                 Text(strings.settingsClearTransactions, color = MaterialTheme.colorScheme.error)
             }
@@ -347,6 +374,82 @@ fun SettingsSheet(
             language = preferences.language,
             currency = preferences.currency,
             onBack = { openHelpPage = null }
+        )
+    }
+
+    if (showClearConfirm) {
+        val (title, body, confirm) = when (preferences.language) {
+            "en" -> Triple(
+                "Clear all transactions?",
+                "This permanently removes all your logged income and expenses. Your categories and settings stay intact.",
+                "Clear"
+            )
+            "es" -> Triple(
+                "¿Borrar todos los movimientos?",
+                "Esto eliminará permanentemente todos tus gastos e ingresos registrados. Tus categorías y ajustes se mantendrán.",
+                "Borrar"
+            )
+            else -> Triple(
+                "Effacer toutes les opérations ?",
+                "Cela supprime définitivement toutes vos dépenses et revenus enregistrés. Vos catégories et réglages restent intacts.",
+                "Effacer"
+            )
+        }
+        AlertDialog(
+            onDismissRequest = { showClearConfirm = false },
+            title = { Text(title) },
+            text = { Text(body) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showClearConfirm = false
+                        onClearTransactions()
+                        onDismiss()
+                    },
+                    modifier = Modifier.testTag("confirm_clear_transactions")
+                ) { Text(confirm) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showClearConfirm = false }) { Text(strings.cancelAction) }
+            }
+        )
+    }
+
+    if (showResetConfirm) {
+        val (title, body, confirm) = when (preferences.language) {
+            "en" -> Triple(
+                "Restore starter data?",
+                "This resets your categories, goals, and transactions back to the starter baseline.",
+                "Restore"
+            )
+            "es" -> Triple(
+                "¿Restaurar datos iniciales?",
+                "Esto restablece tus categorías, metas y movimientos al estado inicial.",
+                "Restaurar"
+            )
+            else -> Triple(
+                "Réinitialiser les données ?",
+                "Cela remet vos catégories, objectifs et opérations à l'état de départ.",
+                "Réinitialiser"
+            )
+        }
+        AlertDialog(
+            onDismissRequest = { showResetConfirm = false },
+            title = { Text(title) },
+            text = { Text(body) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showResetConfirm = false
+                        onResetDemo()
+                        onDismiss()
+                    },
+                    modifier = Modifier.testTag("confirm_reset_data")
+                ) { Text(confirm) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showResetConfirm = false }) { Text(strings.cancelAction) }
+            }
         )
     }
 }

@@ -310,9 +310,11 @@ fun TransactionRowItem(
         Spacer(Modifier.width(12.dp))
         Text(
             text = "$prefix${Formatters.formatMoney(tx.amount, currency, language)}",
-            style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
+            style = MaterialTheme.typography.titleSmall.copy(fontFeatureSettings = "tnum"),
             color = amountColor,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            softWrap = false
         )
     }
 }

@@ -27,6 +27,7 @@ import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.RocketLaunch
 import androidx.compose.material.icons.rounded.Savings
 import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.SupportAgent
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -227,7 +228,7 @@ private fun quickStartItems(language: String, currency: String): List<HelpItem> 
             HelpItem(
                 Icons.Rounded.CurrencyExchange,
                 "4. Changer de langue et de devise",
-                "Ouvrez les Réglages pour basculer instantanément entre Français, English et Español, et choisir parmi plus de 150 devises mondiales avec recherche."
+                "Ouvrez les Réglages pour basculer instantanément entre Français, English et Español, et choisir parmi 226 devises mondiales avec recherche."
             )
         )
         "es" -> listOf(
@@ -249,7 +250,7 @@ private fun quickStartItems(language: String, currency: String): List<HelpItem> 
             HelpItem(
                 Icons.Rounded.CurrencyExchange,
                 "4. Cambiar idioma y moneda",
-                "Abre Ajustes para alternar al instante entre Français, English y Español, y elegir entre más de 150 monedas mundiales con buscador."
+                "Abre Ajustes para alternar al instante entre Français, English y Español, y elegir entre 226 monedas mundiales con buscador."
             )
         )
         else -> listOf(
@@ -271,7 +272,7 @@ private fun quickStartItems(language: String, currency: String): List<HelpItem> 
             HelpItem(
                 Icons.Rounded.CurrencyExchange,
                 "4. Switch language & currency",
-                "Open Settings to swap instantly between Français, English, and Español, and pick from 150+ searchable world currencies."
+                "Open Settings to swap instantly between Français, English, and Español, and pick from 226 searchable world currencies."
             )
         )
     }
@@ -367,6 +368,11 @@ private fun faqPrivacyItems(language: String): List<HelpItem> = when (language) 
             Icons.Rounded.HelpOutline,
             "Comment repartir de zéro ?",
             "Dans les Réglages, utilisez « Effacer toutes les opérations » pour vider l'historique ou « Réinitialiser les données de départ » pour retrouver une base propre."
+        ),
+        HelpItem(
+            Icons.Rounded.SupportAgent,
+            "Besoin d'aide ou une suggestion ?",
+            "Écrivez-nous à support.clearspend@gmail.com — nous répondons avec plaisir pour vous accompagner."
         )
     )
     "es" -> listOf(
@@ -389,6 +395,11 @@ private fun faqPrivacyItems(language: String): List<HelpItem> = when (language) 
             Icons.Rounded.HelpOutline,
             "¿Cómo empezar desde cero?",
             "En Ajustes, pulsa « Borrar todos los movimientos » para vaciar el historial o « Restaurar datos iniciales » para recuperar una base limpia."
+        ),
+        HelpItem(
+            Icons.Rounded.SupportAgent,
+            "¿Necesitas ayuda o tienes una idea?",
+            "Escríbenos a support.clearspend@gmail.com — estaremos encantados de ayudarte."
         )
     )
     else -> listOf(
@@ -411,6 +422,11 @@ private fun faqPrivacyItems(language: String): List<HelpItem> = when (language) 
             Icons.Rounded.HelpOutline,
             "How do I start fresh?",
             "In Settings, tap \"Clear all transactions\" to empty your ledger or \"Restore starter data\" to reset to a clean baseline."
+        ),
+        HelpItem(
+            Icons.Rounded.SupportAgent,
+            "Need help or feedback?",
+            "Reach us anytime at support.clearspend@gmail.com — we are happy to help."
         )
     )
 }

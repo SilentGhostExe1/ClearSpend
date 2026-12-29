@@ -58,6 +58,10 @@
 - **Backend & IA** · Firebase Authentication (Google Sign-In) · Cloud Firestore · Firebase Analytics · Firebase AI Logic (avec App Check)
 - **Distribution** · GitHub Actions & GitHub Releases (builds Android automatisés)
 
+## Contact & Support
+
+Une question, un retour ou une suggestion ? Écrivez-nous à **[support.clearspend@gmail.com](mailto:support.clearspend@gmail.com)**.
+
 ---
 
 <p align="center">ClearSpend ©2026</p>
