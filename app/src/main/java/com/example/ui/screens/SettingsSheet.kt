@@ -25,6 +25,7 @@ import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.HelpOutline
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.RocketLaunch
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -289,6 +290,30 @@ fun SettingsSheet(
                                         putExtra(Intent.EXTRA_SUBJECT, "ClearSpend v${BuildConfig.VERSION_NAME}")
                                     }
                                     context.startActivity(mailIntent)
+                                }
+                            }
+                        )
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            color = semantics.cardBorder.copy(alpha = 0.7f)
+                        )
+                        val webTitle = when (preferences.language) {
+                            "en" -> "Website & Full Guide"
+                            "es" -> "Sitio web y guía completa"
+                            else -> "Site web & Guide complet"
+                        }
+                        HelpLinkRow(
+                            icon = Icons.Rounded.Public,
+                            title = webTitle,
+                            subtitle = "silentghostexe1.github.io/ClearSpend",
+                            testTag = "settings_website_link",
+                            onClick = {
+                                runCatching {
+                                    val webIntent = Intent(
+                                        Intent.ACTION_VIEW,
+                                        Uri.parse("https://silentghostexe1.github.io/ClearSpend/guide.html")
+                                    )
+                                    context.startActivity(webIntent)
                                 }
                             }
                         )

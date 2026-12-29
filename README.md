@@ -12,11 +12,11 @@
 <p align="center">
   <a href="https://github.com/SilentGhostExe1/ClearSpend/releases/latest"><strong>Télécharger la dernière version (APK)</strong></a>
   ·
-  <a href="docs/guide.html">Guide utilisateur</a>
+  <a href="https://silentghostexe1.github.io/ClearSpend/">Site officiel</a>
   ·
-  <a href="docs/index.html">Page de présentation</a>
+  <a href="https://silentghostexe1.github.io/ClearSpend/guide.html">Guide utilisateur</a>
   ·
-  <a href="docs/marketing/studio.html">Studio Marketing HD</a>
+  <a href="https://silentghostexe1.github.io/ClearSpend/marketing/studio.html">Studio Marketing HD</a>
 </p>
 
 ---
@@ -40,16 +40,16 @@
 
 ## Téléchargement & Installation
 
-1. Rendez-vous sur la page **[Releases](https://github.com/SilentGhostExe1/ClearSpend/releases/latest)**.
+1. Visitez le **[site officiel ClearSpend](https://silentghostexe1.github.io/ClearSpend/)** ou directement **[Releases](https://github.com/SilentGhostExe1/ClearSpend/releases/latest)**.
 2. Téléchargez **`ClearSpend-android.apk`**.
 3. Ouvrez le fichier sur votre téléphone Android et autorisez l'installation depuis votre navigateur si demandé.
 4. Connectez-vous avec votre compte Google — vos données restent synchronisées automatiquement.
 
 ## Documentation & Ressources
 
-- **[Guide utilisateur complet (FR / EN / ES)](docs/guide.html)** : prise en main de chaque onglet, conseils budget, multi-devises et FAQ.
-- **[Page de téléchargement](docs/index.html)** : page web prête pour GitHub Pages ou Vercel.
-- **[Studio Marketing HD](docs/marketing/studio.html)** : générateur d'affiches `1080 × 1920` (FR / EN / ES) avec aperçu téléphone.
+- **[Site officiel & téléchargement](https://silentghostexe1.github.io/ClearSpend/)** : page web multilingue (FR / EN / ES).
+- **[Guide utilisateur complet (FR / EN / ES)](https://silentghostexe1.github.io/ClearSpend/guide.html)** : prise en main de chaque onglet, conseils budget, multi-devises et FAQ.
+- **[Studio Marketing HD](https://silentghostexe1.github.io/ClearSpend/marketing/studio.html)** : générateur d'affiches `1080 × 1920` (FR / EN / ES) avec aperçu téléphone.
 - **[Visuels marketing](docs/marketing/)** : bannières et photos haute résolution prêtes à l'emploi.
 
 ## Technologies
