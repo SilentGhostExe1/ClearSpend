@@ -10,7 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SilentGhostExe1/ClearSpend/releases/latest"><strong>Télécharger la dernière version (APK)</strong></a>
+  <a href="https://github.com/SilentGhostExe1/ClearSpend/releases/latest"><strong>Télécharger APK (Android)</strong></a>
+  ·
+  <a href="https://silentghostexe1.github.io/ClearSpend/app.html"><strong>Ouvrir sur iPhone / Web</strong></a>
   ·
   <a href="https://silentghostexe1.github.io/ClearSpend/">Site officiel</a>
   ·
@@ -40,10 +42,16 @@
 
 ## Téléchargement & Installation
 
+### Android
 1. Visitez le **[site officiel ClearSpend](https://silentghostexe1.github.io/ClearSpend/)** ou directement **[Releases](https://github.com/SilentGhostExe1/ClearSpend/releases/latest)**.
 2. Téléchargez **`ClearSpend-android.apk`**.
 3. Ouvrez le fichier sur votre téléphone Android et autorisez l'installation depuis votre navigateur si demandé.
 4. Connectez-vous avec votre compte Google — vos données restent synchronisées automatiquement.
+
+### iPhone / Web (Application installable PWA)
+1. Ouvrez **[ClearSpend Web](https://silentghostexe1.github.io/ClearSpend/app.html)** dans **Safari** (iPhone / iPad) ou n'importe quel navigateur.
+2. Connectez-vous avec le **même compte Google** pour retrouver vos budgets, opérations et objectifs en direct.
+3. Sur iPhone : touchez **Partager** → **« Sur l'écran d'accueil »** pour l'installer comme une vraie application.
 
 ## Documentation & Ressources
 

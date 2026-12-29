@@ -463,7 +463,8 @@
         <span class="brand-mark">C</span>
         <span>ClearSpend</span>
       </a>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+        <a href="app.html" id="webNavLink" style="text-decoration:none;font-size:0.82rem;font-weight:700;color:#fff;background:var(--primary);padding:8px 14px;border-radius:999px;">iPhone / Web</a>
         <a href="guide.html" id="guideNavLink" style="text-decoration:none;font-size:0.82rem;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);padding:8px 14px;border-radius:999px;">Guide</a>
         <div class="lang-switch" role="group" aria-label="Language">
           <button class="lang-btn active" data-lang="fr" type="button">FR</button>
@@ -484,7 +485,7 @@
           <a id="downloadBtn" class="btn-primary" href="#install">
             <span id="downloadLabel"></span>
           </a>
-          <a class="btn-secondary" href="#install" id="howToBtn"></a>
+          <a class="btn-secondary" href="app.html" id="openWebBtn"></a>
         </div>
         <p class="download-note" id="downloadNote"></p>
       </div>
@@ -556,6 +557,13 @@
           <p id="step3Body"></p>
         </div>
       </div>
+      <div class="card" style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <h3 id="iosCardTitle"></h3>
+          <p id="iosCardBody"></p>
+        </div>
+        <a href="app.html" class="btn-primary" id="iosCardBtn" style="padding:13px 20px;font-size:0.92rem;"></a>
+      </div>
     </section>
   </main>
 
@@ -582,8 +590,11 @@
         guideLabel: "Guide",
         heroSub: "Suivez votre reste à vivre en temps réel, scannez vos reçus et recevez des recommandations claires dans 226 devises.",
         downloadLabel: "Télécharger l'APK (Android)",
-        howToBtn: "Comment installer",
-        downloadNoteConfigured: "Téléchargement gratuit et direct via GitHub Releases.",
+        openWebBtn: "Ouvrir sur iPhone / Web",
+        iosCardTitle: "Vous utilisez un iPhone ou un ordinateur ?",
+        iosCardBody: "Ouvrez ClearSpend Web dans Safari, connectez-vous avec Google, puis touchez Partager → « Sur l'écran d'accueil ». Vos données se synchronisent automatiquement avec Android.",
+        iosCardBtn: "Lancer la version Web",
+        downloadNoteConfigured: "Android (APK direct) et iPhone / Web (application installable via Safari).",
         downloadNoteFallback: "Ajoutez l'APK dans GitHub Releases pour activer le lien de téléchargement direct.",
         featuresHeading: "Conçu pour votre tranquillité d'esprit",
         featuresSub: "Tout l'essentiel pour piloter vos finances au quotidien, sans complexité.",
@@ -615,8 +626,11 @@
         guideLabel: "Guide",
         heroSub: "Track your safe-to-spend balance in real time, scan receipts, and receive practical guidance across 226 currencies.",
         downloadLabel: "Download APK (Android)",
-        howToBtn: "How to install",
-        downloadNoteConfigured: "Free direct download powered by GitHub Releases.",
+        openWebBtn: "Open on iPhone / Web",
+        iosCardTitle: "Using an iPhone or computer?",
+        iosCardBody: "Open ClearSpend Web in Safari, sign in with Google, then tap Share → “Add to Home Screen”. Your data syncs automatically with Android.",
+        iosCardBtn: "Launch Web App",
+        downloadNoteConfigured: "Android (direct APK) and iPhone / Web (installable via Safari).",
         downloadNoteFallback: "Upload your APK to GitHub Releases to activate the direct download link.",
         featuresHeading: "Built for financial clarity",
         featuresSub: "Everything you need to guide your everyday money decisions effortlessly.",
@@ -648,8 +662,11 @@
         guideLabel: "Guía",
         heroSub: "Controla tu saldo disponible en tiempo real, escanea recibos y recibe recomendaciones claras en 226 monedas.",
         downloadLabel: "Descargar APK (Android)",
-        howToBtn: "Cómo instalar",
-        downloadNoteConfigured: "Descarga directa y gratuita desde GitHub Releases.",
+        openWebBtn: "Abrir en iPhone / Web",
+        iosCardTitle: "¿Usas un iPhone u ordenador?",
+        iosCardBody: "Abre ClearSpend Web en Safari, inicia sesión con Google y pulsa Compartir → «Añadir a pantalla de inicio». Tus datos se sincronizan automáticamente con Android.",
+        iosCardBtn: "Abrir versión Web",
+        downloadNoteConfigured: "Android (APK directo) e iPhone / Web (instalable desde Safari).",
         downloadNoteFallback: "Sube tu APK a GitHub Releases para activar el enlace de descarga directa.",
         featuresHeading: "Pensado para tu tranquilidad",
         featuresSub: "Todo lo esencial para gestionar tus finanzas diarias sin complicaciones.",
@@ -738,7 +755,8 @@
       const c = COPY[currentLang];
       document.documentElement.lang = currentLang;
       [
-        "tagline", "heroTitle", "heroSub", "downloadLabel", "howToBtn",
+        "tagline", "heroTitle", "heroSub", "downloadLabel", "openWebBtn",
+        "iosCardTitle", "iosCardBody", "iosCardBtn",
         "featuresHeading", "featuresSub", "feat1Title", "feat1Body",
         "feat2Title", "feat2Body", "feat3Title", "feat3Body",
         "installHeading", "installSub", "step1Title", "step1Body",
