@@ -13,7 +13,15 @@ android {
   compileSdk { version = release(37) { minorApiLevel = 0 } }
 
   defaultConfig {
-    applicationId = "com.aithergroup.clearspend"
+    val ciApplicationId = (System.getenv("CI_APPLICATION_ID") ?: "").trim()
+    val hasNewFirebaseClient = file("google-services.json").let { f ->
+      f.exists() && f.readText().contains("\"com.aithergroup.clearspend\"")
+    }
+    applicationId = when {
+      ciApplicationId.isNotEmpty() -> ciApplicationId
+      hasNewFirebaseClient -> "com.aithergroup.clearspend"
+      else -> "com.aistudio.clairbudget.qxmrvk"
+    }
     minSdk = 24
     targetSdk = 37
     val ciVersionCode = (System.getenv("CI_VERSION_CODE") ?: "").toIntOrNull()
