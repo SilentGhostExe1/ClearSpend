@@ -13,7 +13,7 @@ android {
   compileSdk { version = release(37) { minorApiLevel = 0 } }
 
   defaultConfig {
-    applicationId = "com.aistudio.clairbudget.qxmrvk"
+    applicationId = "com.aithergroup.clearspend"
     minSdk = 24
     targetSdk = 37
     val ciVersionCode = (System.getenv("CI_VERSION_CODE") ?: "").toIntOrNull()

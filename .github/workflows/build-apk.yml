@@ -51,6 +51,11 @@ jobs:
           if [ -n "$GOOGLE_SERVICES_JSON" ]; then
             printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
           fi
+          if grep -q '"package_name"[[:space:]]*:[[:space:]]*"com\.aithergroup\.clearspend"' app/google-services.json 2>/dev/null; then
+            echo "FIREBASE_PKG_OK=oui" >> "$GITHUB_ENV"
+          else
+            echo "FIREBASE_PKG_OK=non" >> "$GITHUB_ENV"
+          fi
           rm -f debug.keystore
           KEYSTORE_SOURCE="generated-new (secret absent)"
           if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
@@ -147,7 +152,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v1.0.${{ github.run_number }}"
-          NOTES=$(printf "Application Android ClearSpend prête à installer.\n\n**Empreinte SHA-1 (Firebase) :** \`%s\`\n**Empreinte SHA-256 (Firebase) :** \`%s\`\n**Clé :** \`%s\`\n**Jeton App Check IA :** \`%s\`" "$SIGN_SHA1" "$SIGN_SHA256" "$KEYSTORE_SOURCE" "$APPCHECK_TOKEN_CONFIGURED")
+          NOTES=$(printf "Application Android ClearSpend prête à installer.\n\n**Package :** \`com.aithergroup.clearspend\` (Firebase JSON : \`%s\`)\n**Empreinte SHA-1 (Firebase) :** \`%s\`\n**Empreinte SHA-256 (Firebase) :** \`%s\`\n**Clé :** \`%s\`\n**Jeton App Check IA :** \`%s\`" "$FIREBASE_PKG_OK" "$SIGN_SHA1" "$SIGN_SHA256" "$KEYSTORE_SOURCE" "$APPCHECK_TOKEN_CONFIGURED")
           gh release create "$TAG" ClearSpend-android.apk \
             --title "ClearSpend $TAG" \
             --notes "$NOTES" \
